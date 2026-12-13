@@ -48,7 +48,9 @@ footer a{color:inherit}
 .launch .u span{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;color:rgba(245,245,247,.55);margin-top:2px}
 .launch .s{font-size:14px;line-height:1.45;color:rgba(245,245,247,.72);margin-top:14px}
 .launch .cta{display:inline-block;margin-top:14px;padding:9px 18px;border-radius:99px;background:#f5f5f7;color:#16133a;font-size:14px;font-weight:700}
-.launch[hidden]{display:none}
+.launch[hidden],.app[hidden]{display:none}
+.launch + .launch{margin-top:12px}
+#launch-mb{background:radial-gradient(90% 120% at 10% 0%,rgba(123,108,246,.38),rgba(123,108,246,0) 70%),linear-gradient(160deg,#2a2466 0%,#16133a 60%,#0d0c1c 100%)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -66,8 +68,13 @@ footer a{color:inherit}
   <div class="clock" id="lc"><div class="u"><b id="ch">00</b><span>HEURES</span></div><div class="u"><b id="cm">00</b><span>MIN</span></div><div class="u"><b id="cs">00</b><span>SEC</span></div></div>
   <p class="s" id="ls">Lundi 14 décembre à 7 h 30. 10 minutes par jour pendant 6 jours, ton bilan dimanche.</p>
  </a>
+<a class="launch" id="launch-mb" href="/monbudget/" hidden>
+  <div class="row"><img src="monbudget.png" alt=""><div><div class="k" id="mk">MERCREDI 16 DÉCEMBRE</div><div class="h" id="mh">MonBudget arrive dans</div></div></div>
+  <div class="clock" id="mc"><div class="u"><b id="md">0</b><span>JOURS</span></div><div class="u"><b id="mhh">00</b><span>HEURES</span></div><div class="u"><b id="mm">00</b><span>MIN</span></div></div>
+  <p class="s" id="ms">Ton budget du mois, enfin clair et serein. Ouverture mercredi à 12 h 45.</p>
+ </a>
  <div class="sect">Nos apps</div>
- <a class="app" href="/monbudget/">
+ <a class="app" id="app-mb" href="/monbudget/" hidden>
   <img src="monbudget.png" alt="">
   <div class="t"><b>MonBudget</b><span>Ton budget du mois, enfin clair et serein.</span></div>
   <span class="go">Ouvrir</span>
@@ -101,6 +108,34 @@ footer a{color:inherit}
    document.getElementById('lh').textContent='Curio est ouvert';
    document.getElementById('lc').style.display='none';
    document.getElementById('ls').innerHTML='Ta semaine commence\u00a0: 10 minutes par jour, ton bilan dimanche.<br><span class="cta">Commencer</span>';
+  }
+ }
+ tick();
+})();
+</script>
+<script>
+(function(){
+ var M=Date.UTC(2026,11,16,11,45,0), END=Date.UTC(2026,11,20,23,0,0);
+ var card=document.getElementById('launch-mb'), app=document.getElementById('app-mb');
+ if(!card||!app) return;
+ function p(n){return (n<10?'0':'')+n}
+ function tick(){
+  var now=Date.now();
+  if(now>=M){ app.hidden=false; }
+  if(now>=END){ card.hidden=true; return; }
+  card.hidden=false;
+  var d=M-now;
+  if(d>0){
+   var s=Math.floor(d/1000);
+   document.getElementById('md').textContent=Math.floor(s/86400);
+   document.getElementById('mhh').textContent=p(Math.floor(s%86400/3600));
+   document.getElementById('mm').textContent=p(Math.floor(s%3600/60));
+   setTimeout(tick,1000-(now%1000));
+  } else {
+   document.getElementById('mk').textContent="C\u2019EST PARTI";
+   document.getElementById('mh').textContent='MonBudget est ouvert';
+   document.getElementById('mc').style.display='none';
+   document.getElementById('ms').innerHTML='Ton budget du mois, enfin clair et serein.<br><span class="cta">Ouvrir</span>';
   }
  }
  tick();
