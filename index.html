@@ -101,7 +101,7 @@ dialog.sheet[open]{animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
  <a class="launch" id="launch" href="/curio/" hidden>
   <div class="row"><img src="curio.png" alt=""><div><div class="k" id="lk">LANCEMENT</div><div class="h" id="lh">Curio ouvre dans</div></div></div>
   <div class="clock" id="lc"><div class="u"><b id="ch">00</b><span>HEURES</span></div><div class="u"><b id="cm">00</b><span>MIN</span></div><div class="u"><b id="cs">00</b><span>SEC</span></div></div>
-  <p class="s" id="ls">Lundi 14 décembre à 7 h 30. 10 minutes par jour pendant 6 jours, ton bilan au 7e jour.</p>
+  <p class="s" id="ls">Lundi 14 décembre à 7 h 30. 5, 10 ou 15 minutes par jour pendant 6 jours, ton bilan au 7e jour.</p>
  </a>
 <a class="launch" id="launch-mb" href="/monbudget/" hidden>
   <div class="row"><img src="monbudget.png" alt=""><div><div class="k" id="mk">MERCREDI 16 DÉCEMBRE</div><div class="h" id="mh">MonBudget arrive dans</div></div></div>
@@ -123,7 +123,7 @@ dialog.sheet[open]{animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
  </div>
  <a class="app" href="/curio/">
   <img src="curio.png" alt="">
-  <div class="t"><b>Curio</b><span>Un peu de culture générale chaque jour, en 10 minutes.</span></div>
+  <div class="t"><b>Curio</b><span>Un peu de culture générale chaque jour, en 5, 10 ou 15 minutes.</span></div>
   <span class="go">Ouvrir</span>
  </a>
  <div class="shots" id="shots-cu" aria-label="Captures d’écran de Curio">
@@ -199,7 +199,7 @@ document.querySelectorAll('dialog.sheet').forEach(function(d){d.querySelector('.
    document.getElementById('lk').textContent="C\u2019EST PARTI";
    document.getElementById('lh').textContent='Curio est ouvert';
    document.getElementById('lc').style.display='none';
-   document.getElementById('ls').innerHTML='Ta semaine commence\u00a0: 10 minutes par jour, ton bilan au 7e jour.<br><span class="cta">Commencer</span>';
+   document.getElementById('ls').innerHTML='Ta semaine commence\u00a0: 5, 10 ou 15 minutes par jour, ton bilan au 7e jour.<br><span class="cta">Commencer</span>';
   }
  }
  tick();
