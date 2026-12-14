@@ -42,6 +42,13 @@ h1{font-size:34px;font-weight:800;letter-spacing:-.035em;margin:0}
 .app b{display:block;font-size:18px;letter-spacing:-.02em}
 .app span{display:block;font-size:14.5px;line-height:1.4;color:var(--mut);margin-top:2px}
 .app .go{flex:none;margin:0;padding:9px 16px;border-radius:99px;background:var(--tx);color:var(--bg);font-size:14px;font-weight:700}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:-2px -20px 22px;padding:4px 20px 10px;scroll-padding:0 20px;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.2s}
+.shots::-webkit-scrollbar{display:none}
+.shots[hidden]{display:none}
+.shot{flex:none;width:176px;margin:0;scroll-snap-align:start}
+.shot figcaption{min-height:2.7em;margin:0 2px 8px;font-size:13px;font-weight:700;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.shot .ph{padding:5px;border-radius:30px;background:#16133a;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 10px 26px rgba(22,19,58,.22)}
+.shot img{display:block;width:100%;aspect-ratio:390/844;height:auto;border-radius:25px;background:var(--card)}
 .tip{font-size:13.5px;line-height:1.5;color:var(--mut);text-align:center;margin:18px 10px 0}
 footer{margin-top:auto;padding-top:40px;text-align:center;font-size:12px;color:var(--mut)}
 footer a{color:inherit}
@@ -107,11 +114,25 @@ dialog.sheet[open]{animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
   <div class="t"><b>MonBudget</b><span>Ton budget du mois, enfin clair et serein.</span></div>
   <span class="go">Ouvrir</span>
  </a>
+ <div class="shots" id="shots-mb" aria-label="Captures d’écran de MonBudget" hidden>
+  <figure class="shot"><figcaption>Ton reste du mois, d’un coup d’œil</figcaption><div class="ph"><img src="captures/monbudget-1.jpg" alt="MonBudget : Ton reste du mois, d’un coup d’œil" width="390" height="844" loading="lazy" decoding="async"></div></figure>
+  <figure class="shot"><figcaption>Tes charges, prélevées à leur date</figcaption><div class="ph"><img src="captures/monbudget-2.jpg" alt="MonBudget : Tes charges, prélevées à leur date" width="390" height="844" loading="lazy" decoding="async"></div></figure>
+  <figure class="shot"><figcaption>Tes projets, avec un plan clair</figcaption><div class="ph"><img src="captures/monbudget-3.jpg" alt="MonBudget : Tes projets, avec un plan clair" width="390" height="844" loading="lazy" decoding="async"></div></figure>
+  <figure class="shot"><figcaption>Ton bilan et tes prévisions</figcaption><div class="ph"><img src="captures/monbudget-4.jpg" alt="MonBudget : Ton bilan et tes prévisions" width="390" height="844" loading="lazy" decoding="async"></div></figure>
+  <figure class="shot"><figcaption>Tes paiements en plusieurs fois</figcaption><div class="ph"><img src="captures/monbudget-5.jpg" alt="MonBudget : Tes paiements en plusieurs fois" width="390" height="844" loading="lazy" decoding="async"></div></figure>
+ </div>
  <a class="app" href="/curio/">
   <img src="curio.png" alt="">
   <div class="t"><b>Curio</b><span>Un peu de culture générale chaque jour, en 10 minutes.</span></div>
   <span class="go">Ouvrir</span>
  </a>
+ <div class="shots" id="shots-cu" aria-label="Captures d’écran de Curio">
+  <figure class="shot"><figcaption>Ta séance du jour, en quelques minutes</figcaption><div class="ph"><img src="captures/curio-1.jpg" alt="Curio : Ta séance du jour, en quelques minutes" width="390" height="844" loading="lazy" decoding="async"></div></figure>
+  <figure class="shot"><figcaption>Des vidéos animées, à ton rythme</figcaption><div class="ph"><img src="captures/curio-2.jpg" alt="Curio : Des vidéos animées, à ton rythme" width="390" height="844" loading="lazy" decoding="async"></div></figure>
+  <figure class="shot"><figcaption>Des exercices pour bien retenir</figcaption><div class="ph"><img src="captures/curio-3.jpg" alt="Curio : Des exercices pour bien retenir" width="390" height="844" loading="lazy" decoding="async"></div></figure>
+  <figure class="shot"><figcaption>Un mot nouveau chaque jour</figcaption><div class="ph"><img src="captures/curio-4.jpg" alt="Curio : Un mot nouveau chaque jour" width="390" height="844" loading="lazy" decoding="async"></div></figure>
+  <figure class="shot"><figcaption>Des cartes à collectionner</figcaption><div class="ph"><img src="captures/curio-5.jpg" alt="Curio : Des cartes à collectionner" width="390" height="844" loading="lazy" decoding="async"></div></figure>
+ </div>
  <div class="sect">Nos engagements</div>
  <div class="vals" style="margin-top:0">
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><b>Gratuit</b><span>Sans abonnement</span></div>
@@ -187,12 +208,12 @@ document.querySelectorAll('dialog.sheet').forEach(function(d){d.querySelector('.
 <script>
 (function(){
  var M=Date.UTC(2026,11,16,12,0,0), END=Date.UTC(2026,11,20,23,0,0);
- var card=document.getElementById('launch-mb'), app=document.getElementById('app-mb');
+ var card=document.getElementById('launch-mb'), app=document.getElementById('app-mb'), sh=document.getElementById('shots-mb');
  if(!card||!app) return;
  function p(n){return (n<10?'0':'')+n}
  function tick(){
   var now=Date.now();
-  if(now>=M){ app.hidden=false; }
+  if(now>=M){ app.hidden=false; if(sh) sh.hidden=false; }
   if(now>=END){ card.hidden=true; return; }
   card.hidden=false;
   var d=M-now;
