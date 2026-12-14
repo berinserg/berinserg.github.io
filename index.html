@@ -9,6 +9,15 @@
 <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Berinserg">
 <meta property="og:description" content="Des apps simples, soignées et pensées dans le détail.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://berinserg.github.io/">
+<meta property="og:site_name" content="Berinserg">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://berinserg.github.io/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Berinserg, studio d'apps : MonBudget et Curio">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="profil.png">
 <link rel="apple-touch-icon" href="profil.png">
 <style>
@@ -51,6 +60,11 @@ footer a{color:inherit}
 .launch[hidden],.app[hidden]{display:none}
 .launch + .launch{margin-top:12px}
 #launch-mb{background:radial-gradient(90% 120% at 10% 0%,rgba(123,108,246,.38),rgba(123,108,246,0) 70%),linear-gradient(160deg,#2a2466 0%,#16133a 60%,#0d0c1c 100%)}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.24s}
+.vals div{padding:14px 6px 12px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-align:center}
+.vals svg{width:22px;height:22px;color:#7b6cf6;display:block;margin:0 auto 7px}
+.vals b{display:block;font-size:13px;letter-spacing:-.01em}
+.vals span{display:block;min-height:2.6em;font-size:11.5px;line-height:1.3;color:var(--mut);margin-top:2px}
 .legal{display:flex;justify-content:center;gap:14px;margin-top:8px}
 .legal button{all:unset;cursor:pointer;color:var(--mut);font-size:12px;text-decoration:underline;text-underline-offset:3px}
 dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:86dvh;border-radius:26px 26px 0 0;background:var(--card);color:var(--tx);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
@@ -98,6 +112,12 @@ dialog.sheet[open]{animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
   <div class="t"><b>Curio</b><span>Un peu de culture générale chaque jour, en 10 minutes.</span></div>
   <span class="go">Ouvrir</span>
  </a>
+ <div class="sect">Nos engagements</div>
+ <div class="vals" style="margin-top:0">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><b>Gratuit</b><span>Sans abonnement</span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><b>Sans pub</b><span>Ni cookies ni pistage</span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Privé</b><span>Tes données restent chez toi</span></div>
+ </div>
  <p class="tip">Sur iPhone : ouvre une app dans Safari, touche Partager, puis « Sur l'écran d'accueil » pour l'avoir comme une vraie app.</p>
 </main>
 <footer>© 2026 Berinserg · <a href="https://instagram.com/berinserg">@berinserg</a>
