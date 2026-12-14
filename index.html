@@ -135,7 +135,8 @@ dialog.sheet[open]{animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
 </dialog>
 <script>
 document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var d=document.getElementById(b.dataset.open);d.showModal();d.querySelector('.in').scrollTop=0}});
-document.querySelectorAll('dialog.sheet').forEach(function(d){d.querySelector('.x').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+var h=location.hash.slice(1);if(h==='ml'||h==='cf')document.getElementById(h).showModal();
+document.querySelectorAll('dialog.sheet').forEach(function(d){d.querySelector('.x').onclick=function(){d.close()};d.addEventListener('close',function(){if(location.hash)history.replaceState(null,'',location.pathname)});d.addEventListener('click',function(e){if(e.target===d)d.close()})});
 </script>
 <script>
 (function(){
