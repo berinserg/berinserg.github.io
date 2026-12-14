@@ -51,6 +51,20 @@ footer a{color:inherit}
 .launch[hidden],.app[hidden]{display:none}
 .launch + .launch{margin-top:12px}
 #launch-mb{background:radial-gradient(90% 120% at 10% 0%,rgba(123,108,246,.38),rgba(123,108,246,0) 70%),linear-gradient(160deg,#2a2466 0%,#16133a 60%,#0d0c1c 100%)}
+.legal{display:flex;justify-content:center;gap:14px;margin-top:8px}
+.legal button{all:unset;cursor:pointer;color:var(--mut);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:86dvh;border-radius:26px 26px 0 0;background:var(--card);color:var(--tx);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+dialog.sheet::backdrop{background:rgba(10,10,14,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog.sheet[open]{animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
+.sheet .bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;background:var(--card)}
+.sheet h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.025em}
+.sheet .x{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:18px;line-height:1}
+.sheet .in{padding:0 20px calc(26px + env(safe-area-inset-bottom,0px));overflow:auto}
+.sheet h3{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:20px 0 6px}
+.sheet p{font-size:14.5px;line-height:1.55;margin:0 0 8px}
+.sheet a{color:inherit}
+.sheet .maj{font-size:12px;color:var(--mut);margin-top:18px}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -86,7 +100,43 @@ footer a{color:inherit}
  </a>
  <p class="tip">Sur iPhone : ouvre une app dans Safari, touche Partager, puis « Sur l'écran d'accueil » pour l'avoir comme une vraie app.</p>
 </main>
-<footer>© Berinserg · <a href="https://instagram.com/berinserg">@berinserg</a></footer>
+<footer>© 2026 Berinserg · <a href="https://instagram.com/berinserg">@berinserg</a>
+ <div class="legal"><button type="button" data-open="ml">Mentions légales</button><button type="button" data-open="cf">Confidentialité</button></div>
+</footer>
+<dialog class="sheet" id="ml" aria-labelledby="ml-t">
+ <div class="bar"><h2 id="ml-t">Mentions légales</h2><button class="x" type="button" aria-label="Fermer">×</button></div>
+ <div class="in">
+  <h3>Éditeur</h3>
+  <p>Berinserg est un projet personnel, édité à titre non professionnel par un particulier. Conformément à la loi pour la confiance dans l'économie numérique (LCEN, art. 1-1), son identité a été communiquée à l'hébergeur.</p>
+  <h3>Contact</h3>
+  <p>Par message sur Instagram : <a href="https://instagram.com/berinserg">@berinserg</a>.</p>
+  <h3>Hébergeur</h3>
+  <p>GitHub, Inc. (service GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br><a href="https://support.github.com">support.github.com</a></p>
+  <h3>Propriété intellectuelle</h3>
+  <p>Le nom Berinserg, les noms et logos des apps (MonBudget, Curio), leurs contenus et leur design sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite.</p>
+  <h3>Responsabilité</h3>
+  <p>Les apps sont fournies gratuitement, telles quelles. MonBudget est un outil d'organisation personnelle et ne constitue pas un conseil financier.</p>
+ </div>
+</dialog>
+<dialog class="sheet" id="cf" aria-labelledby="cf-t">
+ <div class="bar"><h2 id="cf-t">Confidentialité</h2><button class="x" type="button" aria-label="Fermer">×</button></div>
+ <div class="in">
+  <h3>En bref</h3>
+  <p>Pas de compte, pas de publicité, pas de cookies, pas de statistiques de visite. Tes données restent chez toi.</p>
+  <h3>Tes données</h3>
+  <p>Ce que tu saisis dans MonBudget et Curio (budget, prénom, progression…) est enregistré uniquement dans le navigateur de ton appareil. Berinserg n'y a pas accès et ne le reçoit jamais.</p>
+  <p>Si tu effaces les données de ton navigateur ou changes d'appareil, elles disparaissent : utilise la sauvegarde dans les Réglages de chaque app.</p>
+  <h3>Hébergement</h3>
+  <p>Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion (adresse IP, par exemple) pour la sécurité du service. Voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.</p>
+  <h3>Tes droits</h3>
+  <p>Comme rien n'est collecté par Berinserg, il n'y a rien à consulter ni à supprimer de notre côté. Pour toute question : <a href="https://instagram.com/berinserg">@berinserg</a>.</p>
+  <p class="maj">Mis à jour le 14 décembre 2026.</p>
+ </div>
+</dialog>
+<script>
+document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var d=document.getElementById(b.dataset.open);d.showModal();d.querySelector('.in').scrollTop=0}});
+document.querySelectorAll('dialog.sheet').forEach(function(d){d.querySelector('.x').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+</script>
 <script>
 (function(){
  var T=Date.UTC(2026,11,14,6,30,0), END=Date.UTC(2026,11,20,23,0,0);
