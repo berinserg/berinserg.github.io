@@ -25,15 +25,15 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0b0b0d;--card:#17171c;--tx:#f5f5f7;--mut:#9a9aa6;--line:rgba(255,255,255,.08);--glow1:rgba(123,108,246,.26);--glow2:rgba(31,181,163,.14)}}
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0 auto;max-width:520px;min-height:100vh;min-height:100dvh;padding:calc(40px + env(safe-area-inset-top,0px)) 20px calc(36px + env(safe-area-inset-bottom,0px));color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+body{margin:0 auto;max-width:520px;min-height:100vh;min-height:100dvh;padding:calc(40px + env(safe-area-inset-top,0px)) 20px calc(36px + env(safe-area-inset-bottom,0px));color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 45% at 20% 0%,var(--glow1),transparent 70%),radial-gradient(60% 40% at 100% 100%,var(--glow2),transparent 70%)}
 header{text-align:center;animation:up .7s cubic-bezier(.2,.8,.2,1) both}
-.logo{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(90% 90% at 25% 0%,rgba(123,108,246,.55),rgba(123,108,246,0) 100%),linear-gradient(160deg,#2f2873 0%,#16133a 60%,#0d0c1c 100%);display:grid;place-items:center;box-shadow:0 12px 34px rgba(42,36,102,.35)}
+.logo{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:radial-gradient(90% 90% at 25% 0%,rgba(123,108,246,.55),rgba(123,108,246,0) 100%),linear-gradient(160deg,#2f2873 0%,#16133a 60%,#0d0c1c 100%);display:grid;place-items:center;box-shadow:0 12px 34px rgba(42,36,102,.35)}
 .logo svg{width:28px;height:41px;transform:translateX(2px)}
-h1{font-size:34px;font-weight:800;letter-spacing:-.035em;margin:0}
-.sig{font-size:11px;font-weight:600;letter-spacing:.22em;color:var(--mut);margin:6px 0 16px}
+h1{font-size:34px;font-weight:600;letter-spacing:-.035em;margin:0}
+.sig{font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--mut);margin:8px 0 16px}
 .tag{font-size:17px;line-height:1.5;color:var(--mut);margin:0 auto;max-width:340px;text-wrap:balance}
-.sect{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:38px 4px 12px}
+.sect{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--mut);margin:40px 4px 12px}
 .app{display:flex;align-items:center;gap:16px;padding:16px;margin-bottom:12px;border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.06);color:inherit;text-decoration:none;animation:up .7s cubic-bezier(.2,.8,.2,1) both;transition:transform .2s}
 .app:active{transform:scale(.98)}
 .app:nth-of-type(1){animation-delay:.08s}.app:nth-of-type(2){animation-delay:.16s}
@@ -41,35 +41,35 @@ h1{font-size:34px;font-weight:800;letter-spacing:-.035em;margin:0}
 .app .t{flex:1;min-width:0}
 .app b{display:block;font-size:18px;letter-spacing:-.02em}
 .app span{display:block;font-size:14.5px;line-height:1.4;color:var(--mut);margin-top:2px}
-.app .go{flex:none;margin:0;padding:9px 16px;border-radius:99px;background:var(--tx);color:var(--bg);font-size:14px;font-weight:700}
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:-2px -20px 22px;padding:4px 20px 10px;scroll-padding:0 20px;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.2s}
+.app .go{flex:none;margin:0;padding:8px 16px;border-radius:99px;background:var(--tx);color:var(--bg);font-size:14px;font-weight:600}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:-4px -20px 24px;padding:4px 20px 12px;scroll-padding:0 20px;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.2s}
 .shots::-webkit-scrollbar{display:none}
 .shots[hidden]{display:none}
 .shot{flex:none;width:176px;margin:0;scroll-snap-align:start}
-.shot figcaption{min-height:2.7em;margin:0 2px 8px;font-size:13px;font-weight:700;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.shot figcaption{min-height:2.7em;margin:0 2px 8px;font-size:13px;font-weight:600;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 .shot .ph{padding:5px;border-radius:30px;background:#16133a;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 10px 26px rgba(22,19,58,.22)}
 .shot img{display:block;width:100%;aspect-ratio:390/844;height:auto;border-radius:25px;background:var(--card)}
-.tip{font-size:13.5px;line-height:1.5;color:var(--mut);text-align:center;margin:18px 10px 0}
+.tip{font-size:13.5px;line-height:1.5;color:var(--mut);text-align:center;margin:16px 12px 0}
 footer{margin-top:auto;padding-top:40px;text-align:center;font-size:12px;color:var(--mut)}
 footer a{color:inherit}
-.launch{position:relative;display:block;overflow:hidden;margin-top:34px;padding:22px 22px 20px;border-radius:24px;color:#f5f5f7;text-decoration:none;background:radial-gradient(90% 120% at 10% 0%,rgba(123,108,246,.55),rgba(123,108,246,0) 70%),radial-gradient(60% 80% at 100% 100%,rgba(31,181,163,.16),rgba(31,181,163,0) 70%),linear-gradient(160deg,#2f2873 0%,#16133a 60%,#0d0c1c 100%);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 14px 36px rgba(42,36,102,.32);animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.04s;transition:transform .2s}
+.launch{position:relative;display:block;overflow:hidden;margin-top:32px;padding:24px 24px 20px;border-radius:24px;color:#f5f5f7;text-decoration:none;background:radial-gradient(90% 120% at 10% 0%,rgba(123,108,246,.55),rgba(123,108,246,0) 70%),radial-gradient(60% 80% at 100% 100%,rgba(31,181,163,.16),rgba(31,181,163,0) 70%),linear-gradient(160deg,#2f2873 0%,#16133a 60%,#0d0c1c 100%);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 14px 36px rgba(42,36,102,.32);animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.04s;transition:transform .2s}
 .launch:active{transform:scale(.98)}
 .launch .row{display:flex;align-items:center;gap:14px}
 .launch img{width:48px;height:48px;border-radius:12px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-.launch .k{font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(245,245,247,.6)}
-.launch .h{font-size:20px;font-weight:800;letter-spacing:-.025em;margin-top:3px}
+.launch .k{font-size:13px;font-weight:500;letter-spacing:.02em;color:rgba(245,245,247,.6)}
+.launch .h{font-size:20px;font-weight:600;letter-spacing:-.025em;margin-top:3px}
 .launch .clock{display:flex;gap:8px;margin-top:18px}
-.launch .u{flex:1;padding:12px 0 10px;border-radius:16px;text-align:center;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
-.launch .u b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.launch .u span{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;color:rgba(245,245,247,.55);margin-top:2px}
+.launch .u{flex:1;padding:12px 0 12px;border-radius:16px;text-align:center;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.launch .u b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.launch .u span{display:block;font-size:12px;font-weight:500;letter-spacing:.02em;color:rgba(245,245,247,.55);margin-top:2px}
 .launch .s{font-size:14px;line-height:1.45;color:rgba(245,245,247,.72);margin-top:14px}
-.launch .cta{display:inline-block;margin-top:14px;padding:9px 18px;border-radius:99px;background:#f5f5f7;color:#16133a;font-size:14px;font-weight:700}
+.launch .cta{display:inline-block;margin-top:16px;padding:8px 16px;border-radius:99px;background:#f5f5f7;color:#16133a;font-size:14px;font-weight:600}
 .launch[hidden],.app[hidden]{display:none}
 .launch + .launch{margin-top:12px}
 #launch-mb{background:radial-gradient(90% 120% at 10% 0%,rgba(123,108,246,.38),rgba(123,108,246,0) 70%),linear-gradient(160deg,#2a2466 0%,#16133a 60%,#0d0c1c 100%)}
-.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.24s}
-.vals div{padding:14px 6px 12px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-align:center}
-.vals svg{width:22px;height:22px;color:#7b6cf6;display:block;margin:0 auto 7px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.24s}
+.vals div{padding:16px 8px 12px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-align:center}
+.vals svg{width:24px;height:24px;color:var(--mut);display:block;margin:0 auto 8px}
 .vals b{display:block;font-size:13px;letter-spacing:-.01em}
 .vals span{display:block;min-height:2.6em;font-size:11.5px;line-height:1.3;color:var(--mut);margin-top:2px}
 .legal{display:flex;justify-content:center;gap:14px;margin-top:8px}
@@ -78,35 +78,43 @@ dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;ma
 dialog.sheet::backdrop{background:rgba(10,10,14,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 dialog.sheet[open]{animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
 .sheet .bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;background:var(--card)}
-.sheet h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.025em}
+.sheet h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.025em}
 .sheet .x{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:18px;line-height:1}
 .sheet .in{padding:0 20px calc(26px + env(safe-area-inset-bottom,0px));overflow:auto}
-.sheet h3{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:20px 0 6px}
+.sheet h3{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--mut);margin:20px 0 6px}
 .sheet p{font-size:14.5px;line-height:1.55;margin:0 0 8px}
 .sheet a{color:inherit}
 .sheet .maj{font-size:12px;color:var(--mut);margin-top:18px}
 @keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (min-width:900px){body{max-width:760px}.shot{width:200px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+body::before{display:none}
+.logo{box-shadow:none}
+.launch,#launch-mb{background:var(--card);color:var(--tx);box-shadow:0 0 0 1px var(--line)}
+.launch .k,.launch .s,.launch .u span{color:var(--mut)}
+.launch .u{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.launch .cta{background:var(--tx);color:var(--bg)}
+.launch img{box-shadow:0 0 0 1px var(--line)}
 </style>
 </head>
 <body>
 <header>
  <div class="logo" aria-hidden="true"><svg viewBox="44 26 116 168"><path fill="#fff" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="#fff" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg></div>
  <h1>Berinserg</h1>
- <div class="sig">STUDIO D'APPS</div>
- <p class="tag">Des apps simples, soignées et pensées dans le détail. Une même exigence, d'une app à l'autre.</p>
+ <div class="sig">Studio d'apps</div>
+ <p class="tag">Un budget clair et de la culture générale chaque jour. Gratuit, sans pub, sans pistage.</p>
 </header>
 <main>
  <a class="launch" id="launch" href="/curio/" hidden>
-  <div class="row"><img src="curio.png" alt=""><div><div class="k" id="lk">LANCEMENT</div><div class="h" id="lh">Curio ouvre dans</div></div></div>
-  <div class="clock" id="lc"><div class="u"><b id="ch">00</b><span>HEURES</span></div><div class="u"><b id="cm">00</b><span>MIN</span></div><div class="u"><b id="cs">00</b><span>SEC</span></div></div>
+  <div class="row"><img src="curio.png" alt=""><div><div class="k" id="lk">Lancement</div><div class="h" id="lh">Curio ouvre dans</div></div></div>
+  <div class="clock" id="lc"><div class="u"><b id="ch">00</b><span>Heures</span></div><div class="u"><b id="cm">00</b><span>Min</span></div><div class="u"><b id="cs">00</b><span>SEC</span></div></div>
   <p class="s" id="ls">Lundi 14 décembre à 7 h 30. 5, 10 ou 15 minutes par jour pendant 6 jours, ton bilan au 7e jour.</p>
  </a>
 <a class="launch" id="launch-mb" href="/monbudget/" hidden>
-  <div class="row"><img src="monbudget.png" alt=""><div><div class="k" id="mk">MERCREDI 16 DÉCEMBRE</div><div class="h" id="mh">MonBudget arrive dans</div></div></div>
-  <div class="clock" id="mc"><div class="u"><b id="md">0</b><span>JOURS</span></div><div class="u"><b id="mhh">00</b><span>HEURES</span></div><div class="u"><b id="mm">00</b><span>MIN</span></div></div>
-  <p class="s" id="ms">Ton budget du mois, enfin clair et serein. Ouverture mercredi à 13 h.</p>
+  <div class="row"><img src="monbudget.png" alt=""><div><div class="k" id="mk">Mercredi 16 décembre</div><div class="h" id="mh">MonBudget arrive dans</div></div></div>
+  <div class="clock" id="mc"><div class="u"><b id="md">0</b><span>Jours</span></div><div class="u"><b id="mhh">00</b><span>Heures</span></div><div class="u"><b id="mm">00</b><span>Min</span></div></div>
+  <p class="s" id="ms">Ouverture mercredi à 13 h.</p>
  </a>
  <div class="sect">Nos apps</div>
  <a class="app" id="app-mb" href="/monbudget/" hidden>
@@ -196,7 +204,7 @@ document.querySelectorAll('dialog.sheet').forEach(function(d){d.querySelector('.
    document.getElementById('cs').textContent=p(s%60);
    setTimeout(tick,1000-(now%1000));
   } else {
-   document.getElementById('lk').textContent="C\u2019EST PARTI";
+   document.getElementById('lk').textContent="C\u2019est parti";
    document.getElementById('lh').textContent='Curio est ouvert';
    document.getElementById('lc').style.display='none';
    document.getElementById('ls').innerHTML='Ta semaine commence\u00a0: 5, 10 ou 15 minutes par jour, ton bilan au 7e jour.<br><span class="cta">Commencer</span>';
@@ -224,10 +232,10 @@ document.querySelectorAll('dialog.sheet').forEach(function(d){d.querySelector('.
    document.getElementById('mm').textContent=p(Math.floor(s%3600/60));
    setTimeout(tick,1000-(now%1000));
   } else {
-   document.getElementById('mk').textContent="C\u2019EST PARTI";
+   document.getElementById('mk').textContent="C\u2019est parti";
    document.getElementById('mh').textContent='MonBudget est ouvert';
    document.getElementById('mc').style.display='none';
-   document.getElementById('ms').innerHTML='Ton budget du mois, enfin clair et serein.<br><span class="cta">Ouvrir</span>';
+   document.getElementById('ms').innerHTML='Ton budget du mois est prêt.<br><span class="cta">Ouvrir</span>';
   }
  }
  tick();
