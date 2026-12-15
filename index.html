@@ -54,6 +54,8 @@ footer{margin-top:auto;padding-top:40px;text-align:center;font-size:12px;color:v
 footer a{color:inherit}
 .launch{position:relative;display:block;overflow:hidden;margin-top:32px;padding:24px 24px 20px;border-radius:24px;color:#f5f5f7;text-decoration:none;background:radial-gradient(90% 120% at 10% 0%,rgba(123,108,246,.55),rgba(123,108,246,0) 70%),radial-gradient(60% 80% at 100% 100%,rgba(31,181,163,.16),rgba(31,181,163,0) 70%),linear-gradient(160deg,#2f2873 0%,#16133a 60%,#0d0c1c 100%);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 14px 36px rgba(42,36,102,.32);animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.04s;transition:transform .2s}
 .launch:active{transform:scale(.98)}
+.launch:not([href]){cursor:default;-webkit-tap-highlight-color:transparent}
+.launch:not([href]):active{transform:none}
 .launch .row{display:flex;align-items:center;gap:14px}
 .launch img{width:48px;height:48px;border-radius:12px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 .launch .k{font-size:13px;font-weight:500;letter-spacing:.02em;color:rgba(245,245,247,.6)}
@@ -111,10 +113,10 @@ body::before{display:none}
   <div class="clock" id="lc"><div class="u"><b id="ch">00</b><span>Heures</span></div><div class="u"><b id="cm">00</b><span>Min</span></div><div class="u"><b id="cs">00</b><span>SEC</span></div></div>
   <p class="s" id="ls">Lundi 14 décembre à 7 h 30. 5, 10 ou 15 minutes par jour pendant 6 jours, ton bilan au 7e jour.</p>
  </a>
-<a class="launch" id="launch-mb" href="/monbudget/" hidden>
+<a class="launch" id="launch-mb" hidden>
   <div class="row"><img src="monbudget.png" alt=""><div><div class="k" id="mk">Mercredi 16 décembre</div><div class="h" id="mh">MonBudget arrive dans</div></div></div>
   <div class="clock" id="mc"><div class="u"><b id="md">0</b><span>Jours</span></div><div class="u"><b id="mhh">00</b><span>Heures</span></div><div class="u"><b id="mm">00</b><span>Min</span></div></div>
-  <p class="s" id="ms">Ouverture mercredi à 13 h.</p>
+  <p class="s" id="ms">Ouverture mercredi à 14 h.</p>
  </a>
  <div class="sect">Nos apps</div>
  <a class="app" id="app-mb" href="/monbudget/" hidden>
@@ -215,7 +217,7 @@ document.querySelectorAll('dialog.sheet').forEach(function(d){d.querySelector('.
 </script>
 <script>
 (function(){
- var M=Date.UTC(2026,11,16,12,0,0), END=Date.UTC(2026,11,20,23,0,0);
+ var M=Date.UTC(2026,11,16,13,0,0), END=Date.UTC(2026,11,20,23,0,0);
  var card=document.getElementById('launch-mb'), app=document.getElementById('app-mb'), sh=document.getElementById('shots-mb');
  if(!card||!app) return;
  function p(n){return (n<10?'0':'')+n}
@@ -232,6 +234,7 @@ document.querySelectorAll('dialog.sheet').forEach(function(d){d.querySelector('.
    document.getElementById('mm').textContent=p(Math.floor(s%3600/60));
    setTimeout(tick,1000-(now%1000));
   } else {
+   card.setAttribute('href','/monbudget/');
    document.getElementById('mk').textContent="C\u2019est parti";
    document.getElementById('mh').textContent='MonBudget est ouvert';
    document.getElementById('mc').style.display='none';
