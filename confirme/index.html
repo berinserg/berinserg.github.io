@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ton e-mail — Berinserg</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2f2873">
+<link rel="icon" href="/profil.png">
+<style>
+html{background:#16133a}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 28px;box-sizing:border-box;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-align:center}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 90% at 25% 0%,rgba(123,108,246,.6),rgba(123,108,246,0)),linear-gradient(160deg,#2f2873 0%,#16133a 60%,#0d0c1c 100%)}
+main{width:100%;max-width:340px}
+svg{display:block;width:46px;height:72px;margin:0 auto 40px}
+#t{transition:opacity .28s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1)}
+#t.off{opacity:0;transform:translateY(8px)}
+h1{font-size:32px;line-height:38px;font-weight:700;letter-spacing:-.03em;margin:0 0 12px}
+p{font-size:17px;line-height:26px;color:#c9c9ea;margin:0}
+button{margin-top:32px;width:100%;height:52px;border:0;border-radius:26px;background:#fff;color:#16133a;font-family:inherit;font-size:16px;font-weight:600;transition:transform .15s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid #BEC3F0;outline-offset:4px}
+[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#t,button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+ <svg viewBox="50 30 103 160" aria-hidden="true"><path fill="#fff" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="#fff" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg>
+ <div id="t" role="status"><h1>Un instant</h1><p>On confirme ton e-mail.</p></div>
+ <button id="b" type="button" hidden>Réessayer</button>
+ <noscript><p>Active JavaScript dans ton navigateur, puis rouvre le lien.</p></noscript>
+</main>
+<script>
+/* Clé publique du projet Firebase « berinserg », la même que dans les apps */
+var K="AIzaSyBW2LYDOegnoJIB4UXPGN45P0_keVZg1rk",c=new URLSearchParams(location.search).get("c"),t=document.getElementById("t"),b=document.getElementById("b");
+function dit(h,p,r){b.hidden=true;t.classList.add("off");setTimeout(function(){t.children[0].textContent=h;t.children[1].textContent=p;b.hidden=!r;t.classList.remove("off")},280)}
+function go(){
+ if(!c)return dit("Ouvre le lien reçu","Le bouton est dans l’e-mail envoyé par Berinserg.");
+ fetch("https://identitytoolkit.googleapis.com/v1/accounts:update?key="+K,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({oobCode:c})}).then(function(r){return r.json()}).then(function(r){
+  if(r.emailVerified||r.email&&!r.error)return dit("C’est confirmé","Tu peux fermer cette page et retourner dans ton app.");
+  if(r.error&&/OOB_CODE/.test(r.error.message))return dit("Ce lien ne marche plus","S’il t’a déjà servi, tout est bon. Sinon, demande un nouvel e-mail dans les Réglages de ton app.");
+  dit("Ça n’a pas marché","Réessaie dans un instant.",true)
+ }).catch(function(){dit("Pas de connexion","Réessaie quand tu as du réseau.",true)})}
+b.onclick=function(){dit("Un instant","On confirme ton e-mail.");setTimeout(go,300)};go();
+</script>
+</body>
+</html>
