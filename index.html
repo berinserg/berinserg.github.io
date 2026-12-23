@@ -51,37 +51,21 @@ h1{font-size:34px;font-weight:600;letter-spacing:-.035em;margin:0}
 .tip{font-size:13.5px;line-height:1.5;color:var(--mut);text-align:center;margin:16px 12px 0}
 footer{margin-top:auto;padding-top:40px;text-align:center;font-size:12px;color:var(--mut)}
 footer a{color:inherit}
-.launch{position:relative;display:block;overflow:hidden;margin-top:32px;padding:24px 24px 20px;border-radius:24px;color:#f5f5f7;text-decoration:none;background:radial-gradient(90% 120% at 10% 0%,rgba(123,108,246,.55),rgba(123,108,246,0) 70%),radial-gradient(60% 80% at 100% 100%,rgba(31,181,163,.16),rgba(31,181,163,0) 70%),linear-gradient(160deg,#2f2873 0%,#16133a 60%,#0d0c1c 100%);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 14px 36px rgba(42,36,102,.32);animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.04s;transition:transform .2s}
-.launch:active{transform:scale(.98)}
-.launch:not([href]){cursor:default;-webkit-tap-highlight-color:transparent}
-.launch:not([href]):active{transform:none}
-.launch .row{display:flex;align-items:center;gap:14px}
-.launch img{width:48px;height:48px;border-radius:12px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-.launch .k{font-size:13px;font-weight:500;letter-spacing:.02em;color:rgba(245,245,247,.6)}
-.launch .h{font-size:20px;font-weight:600;letter-spacing:-.025em;margin-top:3px}
-.launch .clock{display:flex;gap:8px;margin-top:18px}
-.launch .u{flex:1;padding:12px 0 12px;border-radius:16px;text-align:center;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
-.launch .u b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.launch .u span{display:block;font-size:12px;font-weight:500;letter-spacing:.02em;color:rgba(245,245,247,.55);margin-top:2px}
-.launch .s{font-size:14px;line-height:1.45;color:rgba(245,245,247,.72);margin-top:14px}
-.launch .cta{display:inline-block;margin-top:16px;padding:8px 16px;border-radius:99px;background:#f5f5f7;color:#16133a;font-size:14px;font-weight:600}
-.launch[hidden],.app[hidden]{display:none}
-.launch + .launch{margin-top:12px}
-#launch-mb{background:radial-gradient(90% 120% at 10% 0%,rgba(123,108,246,.38),rgba(123,108,246,0) 70%),linear-gradient(160deg,#2a2466 0%,#16133a 60%,#0d0c1c 100%)}
 .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
 .vals div{padding:16px 8px 12px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-align:center}
 .vals svg{width:24px;height:24px;color:var(--mut);display:block;margin:0 auto 8px}
 .vals b{display:block;font-size:13px;letter-spacing:-.01em}
-.vals span{display:block;min-height:2.6em;font-size:11.5px;line-height:1.3;color:var(--mut);margin-top:2px}
-.legal{display:flex;justify-content:center;gap:14px;margin-top:8px}
-.legal button{all:unset;cursor:pointer;color:var(--mut);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.vals span{display:block;min-height:2.6em;font-size:12px;line-height:1.3;color:var(--mut);margin-top:2px}
+.legal{display:flex;justify-content:center;gap:6px;margin-top:2px}
+.legal button{all:unset;padding:14px 4px;cursor:pointer;color:var(--mut);font-size:12px;text-decoration:underline;text-underline-offset:3px}
 dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:86dvh;border-radius:26px 26px 0 0;background:var(--card);color:var(--tx);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
 dialog.sheet::backdrop{background:rgba(10,10,14,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 dialog.sheet[open]{animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
 .sheet .bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;background:var(--card)}
 .sheet h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.025em}
-.sheet .x{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:18px;line-height:1}
+.sheet .x{all:unset;position:relative;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:18px;line-height:1}
 .sheet .in{padding:0 20px calc(26px + env(safe-area-inset-bottom,0px));overflow:auto}
+.sheet .x::before{content:"";position:absolute;inset:-6px}
 .sheet h3{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--mut);margin:20px 0 6px}
 .sheet p{font-size:14.5px;line-height:1.55;margin:0 0 8px}
 .sheet a{color:inherit}
@@ -98,11 +82,8 @@ dialog.sheet[open]{animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 body::before{display:none}
 .logo{box-shadow:none}
-.launch,#launch-mb{background:var(--card);color:var(--tx);box-shadow:0 0 0 1px var(--line)}
-.launch .k,.launch .s,.launch .u span{color:var(--mut)}
-.launch .u{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-.launch .cta{background:var(--tx);color:var(--bg)}
-.launch img{box-shadow:0 0 0 1px var(--line)}
+:is(button,a):focus-visible{outline:2.5px solid #7b6cf6!important;outline-offset:3px;border-radius:8px}
+.app:focus-visible{border-radius:24px}
 </style>
 </head>
 <body>
@@ -110,26 +91,16 @@ body::before{display:none}
  <div class="logo" aria-hidden="true"><svg viewBox="44 26 116 168"><path fill="#fff" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="#fff" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg></div>
  <h1>Berinserg</h1>
  <div class="sig">Studio d'apps</div>
- <p class="tag">Un budget clair et de la culture générale chaque jour. Gratuit, sans pub, sans pistage.</p>
+ <p class="tag">Des petites apps qui te simplifient la vie. Gratuit, sans pub, sans pistage.</p>
 </header>
 <main>
- <a class="launch" id="launch" href="/curio/" hidden>
-  <div class="row"><img src="curio.png" alt=""><div><div class="k" id="lk">Lancement</div><div class="h" id="lh">Curio ouvre dans</div></div></div>
-  <div class="clock" id="lc"><div class="u"><b id="ch">00</b><span>Heures</span></div><div class="u"><b id="cm">00</b><span>Min</span></div><div class="u"><b id="cs">00</b><span>SEC</span></div></div>
-  <p class="s" id="ls">Lundi 14 décembre à 7 h 30. 5, 10 ou 15 minutes par jour pendant 6 jours, ton bilan au 7e jour.</p>
- </a>
-<a class="launch" id="launch-mb" hidden>
-  <div class="row"><img src="monbudget.png" alt=""><div><div class="k" id="mk">Mercredi 16 décembre</div><div class="h" id="mh">MonBudget arrive dans</div></div></div>
-  <div class="clock" id="mc"><div class="u"><b id="md">0</b><span>Jours</span></div><div class="u"><b id="mhh">00</b><span>Heures</span></div><div class="u"><b id="mm">00</b><span>Min</span></div></div>
-  <p class="s" id="ms">Ouverture mercredi à 14 h.</p>
- </a>
  <div class="sect">Nos apps</div>
- <a class="app" id="app-mb" href="/monbudget/" hidden>
+ <a class="app" id="app-mb" href="/monbudget/">
   <img src="monbudget.png" alt="">
   <div class="t"><b>MonBudget</b><span>Ton budget du mois, enfin clair et serein.</span></div>
   <span class="go">Ouvrir</span>
  </a>
- <div class="shots" id="shots-mb" aria-label="Captures d’écran de MonBudget" hidden>
+ <div class="shots" id="shots-mb" aria-label="Captures d’écran de MonBudget">
   <figure class="shot"><figcaption>Ton reste du mois, d’un coup d’œil</figcaption><div class="ph"><img src="captures/monbudget-1.jpg" alt="MonBudget : Ton reste du mois, d’un coup d’œil" width="390" height="844" loading="lazy" decoding="async"></div></figure>
   <figure class="shot"><figcaption>Tes charges, prélevées à leur date</figcaption><div class="ph"><img src="captures/monbudget-2.jpg" alt="MonBudget : Tes charges, prélevées à leur date" width="390" height="844" loading="lazy" decoding="async"></div></figure>
   <figure class="shot"><figcaption>Tes projets, avec un plan clair</figcaption><div class="ph"><img src="captures/monbudget-3.jpg" alt="MonBudget : Tes projets, avec un plan clair" width="390" height="844" loading="lazy" decoding="async"></div></figure>
@@ -138,7 +109,7 @@ body::before{display:none}
  </div>
  <a class="app" href="/curio/">
   <img src="curio.png" alt="">
-  <div class="t"><b>Curio</b><span>Un peu de culture générale chaque jour, en 5, 10 ou 15 minutes.</span></div>
+  <div class="t"><b>Curio</b><span>Un sujet par jour, en 5, 10 ou 15 minutes.</span></div>
   <span class="go">Ouvrir</span>
  </a>
  <div class="shots" id="shots-cu" aria-label="Captures d’écran de Curio">
@@ -216,61 +187,6 @@ body::before{display:none}
 document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var d=document.getElementById(b.dataset.open);d.showModal();d.querySelector('.in').scrollTop=0}});
 var h=location.hash.slice(1);if(h==='ml'||h==='cf')document.getElementById(h).showModal();
 document.querySelectorAll('dialog.sheet').forEach(function(d){d.querySelector('.x').onclick=function(){d.close()};d.addEventListener('close',function(){if(location.hash)history.replaceState(null,'',location.pathname)});d.addEventListener('click',function(e){if(e.target===d)d.close()})});
-</script>
-<script>
-(function(){
- var T=Date.UTC(2026,11,14,6,30,0), END=Date.UTC(2026,11,20,23,0,0);
- var el=document.getElementById('launch'); if(!el) return;
- function p(n){return (n<10?'0':'')+n}
- function tick(){
-  var now=Date.now();
-  if(now>=END){el.hidden=true;return}
-  el.hidden=false;
-  var d=T-now;
-  if(d>0){
-   var s=Math.floor(d/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);
-   document.getElementById('ch').textContent=p(h);
-   document.getElementById('cm').textContent=p(m);
-   document.getElementById('cs').textContent=p(s%60);
-   setTimeout(tick,1000-(now%1000));
-  } else {
-   document.getElementById('lk').textContent="C\u2019est parti";
-   document.getElementById('lh').textContent='Curio est ouvert';
-   document.getElementById('lc').style.display='none';
-   document.getElementById('ls').innerHTML='Ta semaine commence\u00a0: 5, 10 ou 15 minutes par jour, ton bilan au 7e jour.<br><span class="cta">Commencer</span>';
-  }
- }
- tick();
-})();
-</script>
-<script>
-(function(){
- var M=Date.UTC(2026,11,16,13,0,0), END=Date.UTC(2026,11,20,23,0,0);
- var card=document.getElementById('launch-mb'), app=document.getElementById('app-mb'), sh=document.getElementById('shots-mb');
- if(!card||!app) return;
- function p(n){return (n<10?'0':'')+n}
- function tick(){
-  var now=Date.now();
-  if(now>=M){ app.hidden=false; if(sh) sh.hidden=false; }
-  if(now>=END){ card.hidden=true; return; }
-  card.hidden=false;
-  var d=M-now;
-  if(d>0){
-   var s=Math.floor(d/1000);
-   document.getElementById('md').textContent=Math.floor(s/86400);
-   document.getElementById('mhh').textContent=p(Math.floor(s%86400/3600));
-   document.getElementById('mm').textContent=p(Math.floor(s%3600/60));
-   setTimeout(tick,1000-(now%1000));
-  } else {
-   card.setAttribute('href','/monbudget/');
-   document.getElementById('mk').textContent="C\u2019est parti";
-   document.getElementById('mh').textContent='MonBudget est ouvert';
-   document.getElementById('mc').style.display='none';
-   document.getElementById('ms').innerHTML='Ton budget du mois est prêt.<br><span class="cta">Ouvrir</span>';
-  }
- }
- tick();
-})();
 </script>
 </body>
 </html>
