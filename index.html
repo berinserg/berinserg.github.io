@@ -34,15 +34,14 @@ h1{font-size:34px;font-weight:600;letter-spacing:-.035em;margin:0}
 .sig{font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--mut);margin:8px 0 16px}
 .tag{font-size:17px;line-height:1.5;color:var(--mut);margin:0 auto;max-width:340px;text-wrap:balance}
 .sect{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--mut);margin:40px 4px 12px}
-.app{display:flex;align-items:center;gap:16px;padding:16px;margin-bottom:12px;border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.06);color:inherit;text-decoration:none;animation:up .7s cubic-bezier(.2,.8,.2,1) both;transition:transform .2s}
+.app{display:flex;align-items:center;gap:16px;padding:16px;margin-bottom:12px;border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.06);color:inherit;text-decoration:none;transition:transform .2s}
 .app:active{transform:scale(.98)}
-.app:nth-of-type(1){animation-delay:.08s}.app:nth-of-type(2){animation-delay:.16s}
 .app img{width:64px;height:64px;border-radius:15px;flex:none;box-shadow:0 0 0 1px var(--line)}
 .app .t{flex:1;min-width:0}
 .app b{display:block;font-size:18px;letter-spacing:-.02em}
 .app span{display:block;font-size:14.5px;line-height:1.4;color:var(--mut);margin-top:2px}
 .app .go{flex:none;margin:0;padding:8px 16px;border-radius:99px;background:var(--tx);color:var(--bg);font-size:14px;font-weight:600}
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:-4px -20px 24px;padding:4px 20px 12px;scroll-padding:0 20px;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.2s}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:-4px -20px 24px;padding:4px 20px 12px;scroll-padding:0 20px}
 .shots::-webkit-scrollbar{display:none}
 .shots[hidden]{display:none}
 .shot{flex:none;width:176px;margin:0;scroll-snap-align:start}
@@ -69,7 +68,7 @@ footer a{color:inherit}
 .launch[hidden],.app[hidden]{display:none}
 .launch + .launch{margin-top:12px}
 #launch-mb{background:radial-gradient(90% 120% at 10% 0%,rgba(123,108,246,.38),rgba(123,108,246,0) 70%),linear-gradient(160deg,#2a2466 0%,#16133a 60%,#0d0c1c 100%)}
-.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:.24s}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
 .vals div{padding:16px 8px 12px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-align:center}
 .vals svg{width:24px;height:24px;color:var(--mut);display:block;margin:0 auto 8px}
 .vals b{display:block;font-size:13px;letter-spacing:-.01em}
@@ -89,6 +88,12 @@ dialog.sheet[open]{animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
 .sheet .maj{font-size:12px;color:var(--mut);margin-top:18px}
 @keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* Apparition au défilement : .wait = pas encore vu, .in = arrive (une seule fois) */
+.app.wait,.shots.wait .shot,.vals.wait div{opacity:0}
+.app.in{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
+.shots.in .shot{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.1s + var(--i,0)*.08s)}
+.vals.in div{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*.07s)}
+@keyframes rise{from{opacity:0;transform:translateY(32px) scale(.96)}to{opacity:1;transform:none}}
 @media (min-width:900px){body{max-width:760px}.shot{width:200px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 body::before{display:none}
@@ -190,6 +195,19 @@ body::before{display:none}
   <p class="maj">Mis à jour le 23 décembre 2026.</p>
  </div>
 </dialog>
+<script>
+(function(){
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting&&!(e.boundingClientRect.height&&e.boundingClientRect.bottom<0)) return;
+  e.target.classList.remove('wait');e.target.classList.add('in');io.unobserve(e.target);
+ })},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+ document.querySelectorAll('.app,.shots,.vals').forEach(function(el){
+  if(!el.matches('.app')) [].forEach.call(el.children,function(c,i){c.style.setProperty('--i',Math.min(i,4))});
+  el.classList.add('wait');io.observe(el);
+ });
+})();
+</script>
 <script>
 document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var d=document.getElementById(b.dataset.open);d.showModal();d.querySelector('.in').scrollTop=0}});
 var h=location.hash.slice(1);if(h==='ml'||h==='cf')document.getElementById(h).showModal();
