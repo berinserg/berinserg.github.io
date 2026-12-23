@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nouveau mot de passe — Berinserg</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2f2873">
+<link rel="icon" href="/profil.png">
+<style>
+html{background:#16133a}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 28px;box-sizing:border-box;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-align:center}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 90% at 25% 0%,rgba(123,108,246,.6),rgba(123,108,246,0)),linear-gradient(160deg,#2f2873 0%,#16133a 60%,#0d0c1c 100%)}
+main{width:100%;max-width:340px}
+svg{display:block;width:46px;height:72px;margin:0 auto 40px}
+#t{transition:opacity .28s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1)}
+#t.off{opacity:0;transform:translateY(8px)}
+h1{text-wrap:balance;font-size:32px;line-height:38px;font-weight:700;letter-spacing:-.03em;margin:0 0 12px}
+p{font-size:17px;line-height:26px;color:#c9c9ea;margin:0}
+button{margin-top:32px;width:100%;height:52px;border:0;border-radius:26px;background:#fff;color:#16133a;font-family:inherit;font-size:16px;font-weight:600;transition:transform .15s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid #BEC3F0;outline-offset:4px}
+button:disabled{opacity:.6}
+form{margin-top:32px;text-align:left}
+label{display:block;font-size:14px;line-height:20px;color:#c9c9ea;margin:0 0 8px 4px}
+.f{position:relative}
+input{width:100%;height:56px;box-sizing:border-box;padding:0 88px 0 18px;border:1px solid rgba(255,255,255,.22);border-radius:18px;background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:17px;outline:0;-webkit-appearance:none;transition:border-color .2s,background-color .2s}
+input::placeholder{color:#c9c9ea;opacity:.75}
+input:focus{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.16)}
+.f button{position:absolute;right:4px;top:4px;margin:0;width:auto;height:48px;padding:0 14px;background:none;color:#fff;font-size:15px}
+#e{min-height:20px;margin:8px 4px 0;font-size:14px;line-height:20px;color:#ffb4b4}
+form>button{margin-top:16px}
+#u{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+#t p{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#t,button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+ <svg viewBox="50 30 103 160" aria-hidden="true"><path fill="#fff" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="#fff" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg>
+ <div id="t">
+  <div role="status"><h1>Un instant</h1><p>On vérifie ton lien.</p></div>
+  <form id="f" hidden novalidate>
+   <input id="u" type="email" name="username" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+   <label for="p">Mot de passe</label>
+   <div class="f"><input id="p" type="password" name="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="8 caractères minimum" aria-describedby="e"><button id="v" type="button">Voir</button></div>
+   <p id="e" role="alert"></p>
+   <button id="s" type="submit">Enregistrer</button>
+  </form>
+  <button id="b" type="button" hidden>Réessayer</button>
+ </div>
+ <noscript><p>Active JavaScript dans ton navigateur, puis rouvre le lien.</p></noscript>
+</main>
+<script>
+/* Clé publique du projet Firebase « berinserg », la même que dans les apps */
+var K="AIzaSyBW2LYDOegnoJIB4UXPGN45P0_keVZg1rk",c=new URLSearchParams(location.search).get("c");
+function $(i){return document.getElementById(i)}
+/* w : "" (texte seul), "f" (formulaire), "b" (réessayer) */
+function dit(h,p,w){var t=$("t");t.classList.add("off");setTimeout(function(){t.querySelector("h1").textContent=h;t.querySelector("p").textContent=p;$("f").hidden=w!=="f";$("b").hidden=w!=="b";t.classList.remove("off")},280)}
+function appel(d){return fetch("https://identitytoolkit.googleapis.com/v1/accounts:resetPassword?key="+K,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()})}
+function perime(){dit("Ce lien ne marche plus","Demande un nouvel e-mail dans ton app, avec « Mot de passe oublié ».","")}
+function go(){
+ if(!c)return dit("Ouvre le lien reçu","Le bouton est dans l’e-mail envoyé par Berinserg.","");
+ appel({oobCode:c}).then(function(r){
+  if(r.email){$("u").value=r.email;return dit("Nouveau mot de passe","Pour le compte "+r.email,"f")}
+  if(r.error&&/OOB_CODE|USER_/.test(r.error.message))return perime();
+  dit("Ça n’a pas marché","Réessaie dans un instant.","b")
+ }).catch(function(){dit("Pas de connexion","Réessaie quand tu as du réseau.","b")})}
+$("b").onclick=function(){dit("Un instant","On vérifie ton lien.","");setTimeout(go,300)};
+$("v").onclick=function(){var p=$("p"),o=p.type==="password";p.type=o?"text":"password";this.textContent=o?"Masquer":"Voir"};
+$("p").oninput=function(){$("e").textContent=""};
+$("f").onsubmit=function(ev){ev.preventDefault();var p=$("p").value,s=$("s");if(s.disabled)return;
+ if(p.length<8){$("e").textContent="Il faut au moins 8 caractères.";$("p").focus();return}
+ function fin(m){s.disabled=false;s.textContent="Enregistrer";$("e").textContent=m||""}
+ s.disabled=true;s.textContent="Enregistrement…";
+ appel({oobCode:c,newPassword:p}).then(function(r){
+  if(!r.error){$("p").value="";$("p").blur();return dit("C’est changé","Retourne dans ton app et connecte-toi avec ton nouveau mot de passe.","")}
+  var m=r.error.message;if(/OOB_CODE|USER_/.test(m)){perime();return}
+  fin(/PASSWORD/.test(m)?"Choisis un mot de passe plus solide.":"Ça n’a pas marché. Réessaie.")
+ }).catch(function(){fin("Pas de connexion. Réessaie.")})};
+go();
+</script>
+</body>
+</html>
