@@ -1,0 +1,19 @@
+# Cap — plan de l'app
+
+Tableau de bord privé de Berinserg : https://berinserg.github.io/cap/ (dossier `cap/` du dépôt berinserg.github.io, non référencé). Aucune donnée personnelle dans ce dépôt public : tout vit dans le compte Berinserg.
+
+- `cap.css` : tout le style. Outil de travail (24 déc. 2026, « Poste de travail ») : dense, lignes fines, une couleur par projet, clair et nuit. Volontairement différent de Curio et MonBudget, sans commun.css. Mac à partir de 900 px, détail à droite à partir de 1120 px.
+- `js/moteur.js` : dates, répétitions, fusion iPhone/Mac, calcul des alertes. Sans écran : le même code est collé dans le script Google.
+- `js/importer.js` : lecture d'un export .ics du Calendrier Apple.
+- `js/donnees.js` : état `S` (localStorage `cap-v1`), enregistrement, utilitaires.
+- `js/cloud.js` : compte et synchronisation, `users/{uid}/apps/cap`. Fusion élément par élément (`fus`), jamais d'écrasement.
+- `js/alertes.js` : inscription de l'appareil, essai, état du service. `sw.js` affiche l'alerte.
+- Rappels du matin, du soir et des grandes dates : `points` dans moteur.js, réglages dans `S.al`. Après un changement de moteur.js ou d’envoi.gs, recoller le script Google.
+- `js/projets.js` : versions, leçons et activité lues en direct. Instagram arrive par import (page Cap de Claude, « Copier pour Cap »).
+- `js/courbes.js` : courbes tracées à la largeur réelle, lecture au doigt ou à la souris.
+- `js/ecrans.js`, `js/fenetres.js`, `js/actions.js`, `js/demarrage.js`.
+- `outils/firestore.rules` : règles du projet Firebase, communes aux trois apps. `outils/alertes/envoi.gs` : service d'envoi (Google Apps Script). `outils/firebase-src.js` : source de `js/firebase.js`.
+
+Données : `tasks` {id,t,a,d,h,m,p,n,al,r,ex{jour:{ok,d,h,x,ts}},ts}, `notes`, `caps`, `ig`, `q`, `vac`, `dev`, `del` (suppressions). Chaque élément porte `ts` ; toute modification doit le mettre à jour.
+Version : `VERSION` dans donnees.js et `CV` dans sw.js, ensemble. Tout nouveau fichier js : index.html et sw.js.
+Import préparé par Claude : `{"cap":1,"tasks":[],"notes":[],"caps":[],"ig":{}}`.
