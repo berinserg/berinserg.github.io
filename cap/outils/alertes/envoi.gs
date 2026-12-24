@@ -1,6 +1,7 @@
 /* Cap — Alertes. À ajouter au projet Google Apps Script des e-mails Berinserg (mêmes autorisations), dans un fichier « Cap ».
    Déclencheur : capAlertes, toutes les minutes. Aucune clé secrète : le script agit avec les droits du compte Google qui le déploie. */
-var CAP_ID = "TON_IDENTIFIANT", CAP_PROJET = "berinserg";
+var CAP_ID = "TON_IDENTIFIANT";
+var CAP_PROJET = "berinserg";
 var CAP_DOC = "https://firestore.googleapis.com/v1/projects/" + CAP_PROJET + "/databases/(default)/documents/users/" + CAP_ID + "/apps/";
 
 function capAppel(url, methode, corps) {
