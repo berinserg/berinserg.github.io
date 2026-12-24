@@ -8,7 +8,7 @@ Tableau de bord privé de Berinserg : https://berinserg.github.io/cap/ (dossier 
 - `js/donnees.js` : état `S` (localStorage `cap-v1`), enregistrement, utilitaires.
 - `js/cloud.js` : compte et synchronisation, `users/{uid}/apps/cap`. Fusion élément par élément (`fus`), jamais d'écrasement.
 - `js/alertes.js` : inscription de l'appareil, essai, état du service. `sw.js` affiche l'alerte.
-- Rappels du matin, du soir et des grandes dates : `points` dans moteur.js, réglages dans `S.al`. Après un changement de moteur.js ou d’envoi.gs, refaire `outils/alertes/complet.gs` et le recoller dans le script Google.
+- Rappels du matin, du soir et des grandes dates : `points` dans moteur.js, réglages dans `S.al`. Après un changement de moteur.js ou d’envoi.gs, lancer `node cap/outils/alertes/fabrique.js` et recoller `complet.gs` (fichier « Cap ») et `lien-complet.gs` (fichier « Lien ») dans le script Google.
 - `js/projets.js` : versions, leçons et activité lues en direct. Instagram arrive par import (page Cap de Claude, « Copier pour Cap »).
 - `js/courbes.js` : courbes tracées à la largeur réelle, lecture au doigt ou à la souris.
 - `js/ecrans.js`, `js/fenetres.js`, `js/actions.js`, `js/demarrage.js`.
@@ -17,3 +17,4 @@ Tableau de bord privé de Berinserg : https://berinserg.github.io/cap/ (dossier 
 Données : `tasks` {id,t,a,d,h,m,p,n,al,r,ex{jour:{ok,d,h,x,ts}},ts}, `notes`, `caps`, `ig`, `q`, `vac`, `dev`, `del` (suppressions). Chaque élément porte `ts` ; toute modification doit le mettre à jour.
 Version : `VERSION` dans donnees.js et `CV` dans sw.js, ensemble. Tout nouveau fichier js : index.html et sw.js.
 Import préparé par Claude : `{"cap":1,"tasks":[],"notes":[],"caps":[],"ig":{}}`.
+- Lien avec Claude : `outils/alertes/lien.gs`. Claude dépose `cap-demande-*` dans le Drive Berinserg, le script l’applique toutes les 2 minutes et tient à jour `Cap-etat.txt`. Tout ou rien, version d’avant gardée. Mode d’emploi : skill cap-planning.

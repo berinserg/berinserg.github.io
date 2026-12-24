@@ -17,6 +17,7 @@ function capAlertes() {
   try {
     var r = capAppel(CAP_DOC + "cap", "get");
     if (r.code !== 200) { console.error("Lecture de Cap : " + r.code); return; }
+    r = capClaude(r);
     var S = JSON.parse(r.corps.fields.d.stringValue), P = PropertiesService.getScriptProperties();
     var n = new Date(), d = Utilities.formatDate(n, "Europe/Paris", "yyyy-MM-dd"), h = Utilities.formatDate(n, "Europe/Paris", "HH:mm"), m = mnt(h);
     var fait = JSON.parse(P.getProperty("capFait") || "{}");
