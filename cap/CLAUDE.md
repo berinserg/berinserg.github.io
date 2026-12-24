@@ -9,6 +9,7 @@ Tableau de bord privé de Berinserg : https://berinserg.github.io/cap/ (dossier 
 - `js/cloud.js` : compte et synchronisation, `users/{uid}/apps/cap`. Fusion élément par élément (`fus`), jamais d'écrasement.
 - `js/alertes.js` : inscription de l'appareil, essai, état du service. `sw.js` affiche l'alerte.
 - Rappels du matin, du soir et des grandes dates : `points` dans moteur.js, réglages dans `S.al`. Après un changement de moteur.js ou d’envoi.gs, lancer `node cap/outils/alertes/fabrique.js` et recoller `complet.gs` (fichier « Cap ») et `lien-complet.gs` (fichier « Lien ») dans le script Google.
+- Texte des notifications : raccourci par `court` dans `sw.js`, rien à recoller dans Google pour le changer.
 - `js/projets.js` : versions, leçons et activité lues en direct. Instagram arrive par import (page Cap de Claude, « Copier pour Cap »).
 - `js/courbes.js` : courbes tracées à la largeur réelle, lecture au doigt ou à la souris.
 - `js/ecrans.js`, `js/fenetres.js`, `js/actions.js`, `js/demarrage.js`.
