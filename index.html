@@ -42,7 +42,7 @@ h1{font-size:36px;font-weight:800;line-height:1.15;letter-spacing:-.035em;margin
 .app b{display:block;font-size:18px;letter-spacing:-.02em}
 .app span{display:block;font-size:14.5px;line-height:1.4;color:var(--mut);margin-top:2px}
 .app .go{flex:none;margin:0;padding:8px 16px;border-radius:99px;background:var(--tx);color:var(--bg);font-size:14px;font-weight:600}
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:-4px -20px 24px;padding:4px 20px 12px;scroll-padding:0 20px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:-4px -20px -12px;padding:4px 20px 48px;scroll-padding:0 20px}
 .shots::-webkit-scrollbar{display:none}
 .shots[hidden]{display:none}
 .shot{flex:none;width:176px;margin:0;scroll-snap-align:start}
@@ -52,11 +52,14 @@ h1{font-size:36px;font-weight:800;line-height:1.15;letter-spacing:-.035em;margin
 .tip{font-size:13.5px;line-height:1.5;color:var(--mut);text-align:center;margin:16px 12px 0}
 footer{margin-top:auto;padding-top:40px;text-align:center;font-size:12px;color:var(--mut)}
 footer a{color:inherit;display:inline-block;padding:14px 0;margin:-14px 0}
-.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
-.vals div{padding:16px 8px 12px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-align:center}
-.vals svg{width:24px;height:24px;color:var(--mut);display:block;margin:0 auto 8px}
-.vals b{display:block;font-size:13px;letter-spacing:-.01em}
-.vals span{display:block;min-height:2.6em;font-size:13px;line-height:1.3;color:var(--mut);margin-top:2px}
+.vals{padding:4px 20px;border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(17,17,20,.04),0 4px 12px rgba(17,17,20,.05)}
+.vals div{position:relative;display:flex;align-items:center;gap:12px;min-height:64px}
+.vals div+div::before{content:"";position:absolute;top:0;left:44px;right:0;height:1px;background:var(--line)}
+.vals i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--c)}
+.vals svg{display:block;width:19px;height:19px}
+.vals p{margin:0}
+.vals b{display:block;font-size:17px;font-weight:600;line-height:1.3}
+.vals span{display:block;font-size:13px;line-height:1.4;color:var(--mut)}
 .legal{display:flex;justify-content:center;gap:6px;margin-top:2px}
 .legal button{all:unset;padding:14px 4px;cursor:pointer;color:var(--mut);font-size:12px;text-decoration:underline;text-underline-offset:3px}
 dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:86dvh;border-radius:28px 28px 0 0;background:var(--card);color:var(--tx);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
@@ -82,8 +85,8 @@ dialog.sheet.bye::backdrop{animation:fadeOut .2s ease-out forwards}
 @keyframes fadeOut{to{opacity:0}}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* Apparition au défilement : .wait = pas encore vu, .in = arrive (une seule fois) */
-.app.wait,.shots.wait .shot,.vals.wait div{opacity:0}
-.app.in{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
+.app.wait,.shots.wait .shot,.vals.wait{opacity:0}
+.vals.in,.app.in{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
 .shots.in .shot{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.1s + var(--i,0)*.08s)}
 .vals.in div{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*.07s)}
 @keyframes rise{from{opacity:0;transform:translateY(32px) scale(.96)}to{opacity:1;transform:none}}
@@ -129,10 +132,10 @@ body::before{display:none}
   <figure class="shot"><figcaption>Des cartes à collectionner</figcaption><div class="ph"><img src="captures/curio-5.jpg?v=3" alt="Curio : Des cartes à collectionner" width="390" height="844" loading="lazy" decoding="async"></div></figure>
  </div>
  <div class="sect">Nos engagements</div>
- <div class="vals" style="margin-top:0">
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><b>Gratuit</b><span>Sans abonnement</span></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><b>Sans pub</b><span>Ni cookies ni pistage</span></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Privé</b><span>Tes données ne sont jamais vendues</span></div>
+ <div class="vals">
+  <div style="--c:#6068DC"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></i><p><b>Gratuit</b><span>Sans abonnement</span></p></div>
+  <div style="--c:#C4791A"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></i><p><b>Sans pub</b><span>Ni cookies ni pistage</span></p></div>
+  <div style="--c:#2F83C4"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><p><b>Privé</b><span>Tes données ne sont jamais vendues</span></p></div>
  </div>
  <p class="tip">Sur iPhone : ouvre une app dans Safari, touche Partager, puis « Sur l'écran d'accueil » pour l'avoir comme une vraie app.</p>
 </main>
@@ -187,7 +190,7 @@ body::before{display:none}
   e.target.classList.remove('wait');e.target.classList.add('in');io.unobserve(e.target);
  })},{rootMargin:'0px 0px -8% 0px',threshold:.12});
  document.querySelectorAll('.app,.shots,.vals').forEach(function(el){
-  if(!el.matches('.app')) [].forEach.call(el.children,function(c,i){c.style.setProperty('--i',Math.min(i,4))});
+  if(el.matches('.shots')) [].forEach.call(el.children,function(c,i){c.style.setProperty('--i',Math.min(i,4))});
   el.classList.add('wait');io.observe(el);
  });
 })();

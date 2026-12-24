@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://berinserg.github.io/sitemap.xml
