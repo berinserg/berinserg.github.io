@@ -12,10 +12,13 @@ Tableau de bord privé de Berinserg : https://berinserg.github.io/cap/ (dossier 
 - Texte des notifications : raccourci par `court` dans `sw.js`, rien à recoller dans Google pour le changer.
 - `js/projets.js` : versions, leçons et activité lues en direct. Instagram arrive par import (page Cap de Claude, « Copier pour Cap »).
 - `js/courbes.js` : courbes tracées à la largeur réelle, lecture au doigt ou à la souris.
+- `js/glisser.js` : glisser une tâche au doigt (droite : faite, gauche : lendemain), seulement les lignes `.ro[data-k]`.
 - `js/ecrans.js`, `js/fenetres.js`, `js/actions.js`, `js/demarrage.js`.
 - `outils/firestore.rules` : règles du projet Firebase, communes aux trois apps. `outils/alertes/envoi.gs` : service d'envoi (Google Apps Script). `outils/firebase-src.js` : source de `js/firebase.js`.
 
 Données : `tasks` {id,t,a,d,h,m,p,n,al,r,ex{jour:{ok,d,h,x,ts}},ts}, `notes`, `caps`, `ig`, `q`, `vac`, `dev`, `del` (suppressions). Chaque élément porte `ts` ; toute modification doit le mettre à jour.
 Version : `VERSION` dans donnees.js et `CV` dans sw.js, ensemble. Tout nouveau fichier js : index.html et sw.js.
+Cloche (1.1.0) : `cloche()` = retards non masqués. Masquer pose `ex[jour].v` (jour + heure), la tâche reste au planning ; reportée puis oubliée, elle revient.
+Formulaire : une valeur rare (Haiku, alerte 30 min, tous les 2 jours) doit toujours survivre à un enregistrement, voir `optG`.
 Import préparé par Claude : `{"cap":1,"tasks":[],"notes":[],"caps":[],"ig":{}}`.
 - Lien avec Claude : `outils/alertes/lien.gs`. Claude dépose `cap-demande-*` dans le Drive Berinserg, le script l’applique toutes les 2 minutes et tient à jour `Cap-etat.txt`. Tout ou rien, version d’avant gardée. Mode d’emploi : skill cap-planning.

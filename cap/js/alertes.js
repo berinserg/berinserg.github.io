@@ -16,6 +16,6 @@ function alEssai(){S.essai={ts:Date.now()};save();sync();toast("Ça doit sonner 
 /* Le script note son passage : on sait s'il tourne */
 async function alPassage(){if(!L||window.claude)return;try{await fbReady();var r=await BFB.get(L.uid,"cap-alertes");PASS=r?+r.ts||0:0;var e=document.getElementById("pass");if(e&&e.textContent!==passT()){if(vue==="reg"&&!document.getElementById("fe").firstChild&&PASS===0&&!alPassage.vu){alPassage.vu=1;rendre()}else e.textContent=passT()}}catch(e){}}
 function passT(){return PASS===null?"Vérification…":!PASS?"Le service d’envoi n’est pas encore installé":Date.now()-PASS>20*6e4?"Service d’envoi arrêté depuis "+court(new Date(PASS).toLocaleDateString("sv"))+", "+hh(new Date(PASS).toTimeString().slice(0,5)):"Service d’envoi actif"}
-function pastille(){var n=retards().length;try{if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
+function pastille(){var n=cloche().length;try{if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
 /* Le script d'envoi, prêt à coller, avec l'identifiant du compte (jamais écrit dans le dépôt) */
 async function copieService(){if(!L)return;try{var a=await(await fetch("js/moteur.js")).text(),b=await(await fetch("outils/alertes/envoi.gs")).text();presse(b.replace("TON_IDENTIFIANT",L.uid)+"\n"+a,"Service copié")}catch(e){toast("Copie impossible, réessaie")}}
