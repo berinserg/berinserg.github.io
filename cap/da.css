@@ -7,7 +7,9 @@ html{background:var(--top)}body{background:none;font-size:15px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:100lvh;z-index:-1;background:var(--fond) 0 0/100% 100% no-repeat}
 .veil{background-color:var(--top)}
 /* En-tête : B à gauche, nom au centre, cloche à droite */
-.brand{display:grid;grid-template-columns:44px 44px minmax(0,1fr) 44px 44px;gap:0;height:calc(64px + var(--hb));padding:var(--hb) 14px 0;border:0;background:linear-gradient(var(--top) calc(var(--hb) + 40px),color-mix(in srgb,var(--top) 60%,transparent) calc(100% - 10px),transparent)}
+.brand{display:grid;grid-template-columns:44px 44px minmax(0,1fr) 44px 44px;gap:0;height:calc(64px + var(--hb));padding:var(--hb) 14px 0;border:0;background:none}
+/* Rien ne se lit derrière l'en-tête quand la page défile : même fond que l'app, fondu en bas */
+.brand::before{content:"";position:absolute;z-index:-1;inset:0 0 -4px;background:linear-gradient(var(--top) calc(var(--hb) + 40px),color-mix(in srgb,var(--top) 60%,transparent) calc(100% - 14px),transparent calc(100% - 4px)),var(--fond) 0 0/100vw 100lvh no-repeat;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent);pointer-events:none}
 .brand>*{grid-row:1}.brand .bl{grid-column:1}.brand .rch{grid-column:2}.brand .nom{grid-column:3}.brand .nv0{grid-column:4}.brand #bell{grid-column:5}
 .bl{width:40px;height:40px;border-radius:50%;background:var(--rd);color:var(--t);place-self:center}.bl::before{inset:-2px}.bl svg{width:14px;height:20px}
 .nom{font-size:36px;font-weight:700;letter-spacing:-.045em;line-height:1;text-align:center;background:linear-gradient(90deg,#4a3db5,#1c1845);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -23,9 +25,15 @@ main{padding:4px 14px calc(100px + var(--bb))}
 /* Carte pleine : le résumé du jour */
 .rsm{padding:20px;border:0;border-radius:26px;background:var(--b);box-shadow:var(--omb)}.rsm p{text-wrap:balance}.rsm h2{font-size:22px;letter-spacing:-.03em}.rsm .bt{margin-top:14px}.arc b{font-size:18px}
 .rsm .cible{display:block;width:84px;height:84px;margin:-4px;object-fit:contain}
+/* Carte du jour : la prochaine tâche d'abord */
+.afr{display:block}.hd{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--m)}.hd b{color:var(--t);font-weight:600}.hd .late{color:var(--w)}
+.sg{display:flex;gap:5px;margin:12px 0 18px}.sg i{flex:1;height:7px;border-radius:4px;background:var(--arc)}.sg .f{background:var(--bsg)}
+.gro{display:block;width:100%}.afr h2{font-size:23px;line-height:1.2}.gro .pj{margin-top:8px;font-size:14px}.rsm .ser{margin-top:8px;font-size:14px}.rb{display:flex;gap:10px;margin-top:18px}.rsm .rb .bt{flex:1;margin:0;padding:0 8px;background:var(--h)}.rsm .rb .p{background:var(--p)}
 /* Tuiles */
 .kp{gap:10px;border:0;margin-top:10px}.kp>*,.kp>*:nth-child(n){border:0;border-radius:22px;background:var(--mat);padding:14px 16px}.kp b{font-size:24px;font-weight:700}.kp b+span{white-space:normal;line-height:1.3;text-wrap:balance}
 .sem7 i{background:var(--arc)}.jau{background:var(--arc)}.sem7 u,.jau i{background:var(--bsg)}.sem7 i u{background:var(--bsg)}.jau i{background:var(--c,var(--bsg))}
+/* iPhone : la semaine seule, sur toute la largeur */
+@media(max-width:899px){.kp.duo{display:block}.kp.duo>*:first-child{display:grid;width:100%;min-height:0;grid-template-columns:minmax(0,1fr) 150px;align-items:center;column-gap:20px;padding:14px 20px}.kp.duo .sem7{grid-area:1/2/3/3;margin:0}}
 /* Filtres */
 .fl{border:0;gap:6px;margin:14px -14px 0;padding:2px 14px}.fl button{min-height:38px;padding:0 14px;border-radius:19px;background:var(--mat)}.fl .on{background:var(--p);color:var(--sa)}
 /* Listes : un titre posé sur le fond, puis une carte mate */
@@ -38,11 +46,21 @@ main :is(.ro,.rlg,.rl2,.rien):not(:has(+.ro,+.rlg,+.rl2,+.glb)){border-bottom-le
 main .ro.glr{background:var(--mato)}.glb{border-radius:22px}.glb.dr.pret{background:var(--ok);color:var(--sa)}.glb.ga.pret{background:var(--p);color:var(--sa)}
 .ro.sel{background:var(--mato)!important}
 .cpk i{width:24px;height:24px}.fini>.cpk i,.fini .cpk i{box-shadow:inset 0 0 0 12px var(--bsg)}.ro .o{font-size:15.5px}.ro .o small{font-size:13px}.ro .hr{font-size:14px;font-weight:500}
+/* Accueil : demain et la semaine */
+.suite{margin-top:14px;border-radius:22px;background:var(--mat);overflow:hidden}
+.jp{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:0 14px 0 16px;font-size:15.5px;font-weight:600}.jp em{font-style:normal;font-weight:400;font-size:13px;color:var(--m)}
+.jp span{display:flex;gap:4px;margin-left:auto}.jp span i{width:7px;height:7px;border-radius:50%;background:var(--c)}.jp i.ok{opacity:.35}.jp .ic{color:var(--m);transition:rotate .3s var(--e)}.jp em+.ic,.jp>.ic:only-of-type:not(span+.ic){margin-left:auto}.jp[aria-expanded=true] .ic{rotate:180deg}button.jp:active{background:var(--s)}
+.suite>*+.jp::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--l)}
+.dpl{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s var(--e),opacity .22s}.dpl>div{min-height:0;overflow:hidden}[aria-expanded=true]+.dpl{grid-template-rows:1fr;opacity:1}
+main .dpl .ro:not(.glr){background:none}main .dpl .ro{border-radius:0}@media(prefers-reduced-motion:reduce){.dpl,.jp .ic{transition:none}}
 /* Blocs de chiffres */
 .bl0{border:0;margin-top:10px;padding:4px 0 14px;border-radius:22px;background:var(--mat);overflow:hidden}.bl0 .ro{background:none!important;border-radius:0!important}.ti{font-size:16px;min-height:48px}.ti.sp{border:0}
 main .bl0+.rien{background:none;padding:12px 6px 0}
 /* Semaine */
-.semh{border:0;padding:0}.semh h2{font-size:17px}.tete7{top:calc(60px + var(--hb));margin:0 -14px;padding:0 14px 6px;background:none}.b7{border:0;border-radius:22px;background:var(--mato);padding:6px;box-shadow:var(--omb)}.b7 .cj b{background:var(--p);color:var(--sa)}
+.semh{border:0;padding:0}.semh h2{font-size:17px}.tete7{--ht:calc(68px + var(--hb));top:var(--ht);margin:0 -14px;padding:0 14px 6px;background:none}
+/* Les tâches passent derrière ce bloc : même image que le fond de l'app, calée sur l'écran, donc sans couture. --ht = place du bloc au repos */
+.tete7::before{content:"";position:absolute;z-index:-1;left:0;width:100vw;top:calc(-1*var(--ht));bottom:-14px;background:var(--fond) 0 0/100vw 100lvh no-repeat;-webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent);mask-image:linear-gradient(#000 calc(100% - 20px),transparent);pointer-events:none}
+.b7{border:0;border-radius:22px;background:var(--mato);padding:6px}.b7 .cj b{background:var(--p);color:var(--sa)}
 /* Carnet et formulaires */
 .rap{padding:14px;border:0;border-radius:26px;background:var(--b);box-shadow:var(--omb);margin-top:12px}.fl:first-child{margin-top:0}
 input:not([type=range]):not([type=file]),select,textarea{border:0;border-radius:14px;background-color:var(--s);min-height:48px}
@@ -61,15 +79,15 @@ input:not([type=range]):not([type=file]),select,textarea{border:0;border-radius:
  body{padding-left:252px}
  .tabs{left:14px;top:14px;bottom:14px;width:224px;border-radius:26px;padding:62px 10px 14px}.tabs .nv{gap:10px;min-height:40px;border-radius:14px;padding:0 12px}.tabs .nv span{display:block}.tabs .nv.on{background:var(--h)}
  .sb0{border:0;border-radius:14px;min-height:38px;background:var(--s)}.pied .nv{margin:0}
- .brand{display:flex;gap:10px;height:72px;padding:8px 24px 0 8px;background:linear-gradient(var(--top) 40%,transparent)}
+ .brand{display:flex;gap:10px;height:72px;padding:8px 24px 0 8px}.brand::before{background:linear-gradient(var(--top) 40%,transparent),var(--fond) -252px 0/100vw 100lvh no-repeat}
  .brand h1{position:static;width:auto;height:auto;clip-path:none;flex:1;font-size:24px;font-weight:700;letter-spacing:-.03em}.brand h1 span{font-size:15px;letter-spacing:0;color:var(--t);opacity:.8}
  .brand .bl{border-radius:50%;left:28px;top:29px;width:34px;height:34px}.bl svg{width:12px;height:17px}.brand .bl::after{content:none}.nom{position:fixed;left:72px;top:30px;z-index:6;font-size:30px;line-height:32px}
  .brand .nv0{width:auto;border-radius:16px;padding:0 16px;font-size:14px;min-height:40px}.brand .nv0 svg{width:16px;height:16px}.ib{width:40px;height:40px}#bell::before,.rch::before{inset:0}
  main{padding:4px 24px 32px 8px}.fl{margin:14px 0 0;padding:0}.fl button{min-height:34px}
- .rsm{padding:20px 24px}.rsm .bt{margin:0}.kp>*,.kp>*:nth-child(n){border:0!important;padding:16px 18px}.kp{gap:12px}.kp b{font-size:26px}
+ .kp.duo>*{min-height:122px} .rsm{padding:20px 24px}.rsm .bt{margin:0}.kp>*,.kp>*:nth-child(n){border:0!important;padding:16px 18px}.kp{gap:12px}.kp b{font-size:26px}
  .ro{min-height:52px;padding:0 20px 0 10px}.gr{padding-left:6px;padding-right:6px}.ro:hover{background:var(--mato)!important}.bl0 .ro:hover{background:var(--s)!important}
  .g2{gap:12px}.g2>*+*{border:0}.tri{gap:16px;grid-template-columns:minmax(0,1fr) 340px}.ins{border:0}.ins>div{top:76px;max-height:calc(100dvh - 92px);border-radius:26px;background:var(--b);box-shadow:var(--omb);padding:22px}
- .ins .da{background:none;border:0}.tete7{padding:0;margin:0}
+ .ins .da{background:none;border:0}.tete7{padding:0;margin:0}.tete7::before{content:none}
  .col7{gap:8px;min-height:calc(100dvh - 150px)}.col{border:0;border-radius:20px;background:var(--mat);overflow:hidden}.col h3{background:none;border:0;height:42px;padding:0 12px}.col.cj{background:var(--mato)}
  .mini{border:0;border-radius:14px;background:var(--b)}.mini .cpk i{width:15px;height:15px}.mini.fini .cpk i{box-shadow:inset 0 0 0 8px var(--bsg)}.ro .cpk i{width:20px;height:20px}.ro.fini .cpk i{box-shadow:inset 0 0 0 10px var(--bsg)}
  .sheet>.card{border-radius:28px}.col1{max-width:720px}.bt{min-height:42px}input:not([type=range]):not([type=file]),select,textarea{min-height:42px}

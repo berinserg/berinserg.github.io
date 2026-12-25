@@ -14,10 +14,10 @@ function pj(a){return '<span class="pj" style="--c:var(--'+a+')">'+logo(a,14)+AP
 function nb(v){var n=v==="tac"?occ(S,auj(),auj()).filter(function(o){return !o.ok&&!pause(S,o.d)}).length:v==="note"?S.notes.filter(function(x){return !x.ok}).length:v==="route"?S.caps.filter(function(x){return !x.ok}).length:v==="sem"?occ(S,auj(),dAdd(lun(auj()),6)).filter(function(o){return !o.ok}).length:0;return n||""}
 function onglets(){var t=document.getElementById("tb"),g=mac(),v=g?vue:PR.indexOf(vue)>=0?"ens":NO.indexOf(vue)>=0?"note":vue,f=document.activeElement&&t.contains(document.activeElement)&&document.activeElement.dataset.v;
  var b=function(x){var p=PR.indexOf(x)>=0;return '<button class="nv'+(x===v?" on":"")+'" data-v="'+x+'" onclick="go(\''+x+'\')"'+(x===v?' aria-current="page"':"")+(p?' style="--c:var(--'+x+')"':"")+'>'+(p?'<em class="tu">'+logo(x,13)+'</em>':sv(IC[x],21))+'<span>'+(g?TT[x]:{tac:"Tâches",sem:"Semaine",ens:"Chiffres",note:"Carnet",reg:"Réglages"}[x])+'</span><b>'+nb(x)+'</b></button>'};
- t.innerHTML=g?'<button class="sb0" onclick="fen(\'chercher\')">Rechercher<kbd>⌘K</kbd></button>'+["tac","sem","ens","note","route"].map(b).join("")+'<div class="gt">Projets</div>'+PR.map(b).join("")+'<div class="pied"><button onclick="fen(\'quota\')"><p><span>Quota Claude</span><span class="n">'+(qOk()?S.q.p+" %":"À noter")+'</span></p>'+jauge(qOk()?S.q.p:0,qAtt())+'</button><p><span id="etat2">'+etat()+'</span></p>'+b("reg")+'</div>':menu().map(b).join("");
+ t.innerHTML=g?'<button class="sb0" onclick="fen(\'chercher\')">Rechercher<kbd>⌘K</kbd></button>'+["tac","sem","ens","note","route"].map(b).join("")+'<div class="gt">Projets</div>'+PR.map(b).join("")+'<div class="pied"><p><span id="etat2">'+etat()+'</span></p>'+b("reg")+'</div>':menu().map(b).join("");
  if(f){var e=t.querySelector('[data-v="'+f+'"]');if(e)e.focus()}}
 /* --- Morceaux --- */
-function jauge(p,u){return '<div class="jau"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i>'+(u==null?"":'<u style="left:'+u+'%"></u>')+'</div>'}
+function jauge(p){return '<div class="jau"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i>'+'</div>'}
 function gr(t,n,r){return '<div class="gr">'+t+(n===""||n==null?"":'<i>'+n+'</i>')+(r?'<span class="r">'+r+'</span>':"")+'</div>'}
 function ligne(o,j){var t=o.t,r=retard(o),e=o.ok?["Fait","good"]:pause(S,o.d)?["En pause",""]:r?["En retard","late"]:["À faire",""];
  return '<div class="ro'+(o.ok?" fini":"")+(act===o.k&&large()&&vue==="tac"?" sel":"")+'" data-k="'+o.k+'" draggable="'+mac()+'"><button class="cpk" role="checkbox" aria-checked="'+o.ok+'" aria-label="Fait : '+esc(t.t)+'" onclick="coche(\''+o.k+'\',this)"><i></i></button><button class="o" onclick="ouvre(\''+o.k+'\')">'+joli(t.t)+'<small style="--c:var(--'+t.a+')">'+logo(t.a,13)+APN[t.a]+(t.m?", "+esc(t.m):"")+'</small></button><span class="hr'+(r?" late":"")+'">'+(j?(mac()?court(o.d):jour(o.d)+", ")+(mac()?"":hh2(o.h)):hh2(o.h))+'</span><span class="co c1">'+pj(t.a)+'</span><span class="co c2">'+esc(t.m)+'</span><span class="co c3"><em class="et '+e[1]+'">'+e[0]+'</em></span></div>'}
@@ -31,10 +31,8 @@ function puces(v){return PB.map(function(a){return '<button type="button" class=
 function kpi(l,c){return '<div class="kp '+(c||"")+'" style="--k:'+l.length+'">'+l.map(function(k){return (k[4]?'<button onclick="'+k[4]+'">':"<div>")+'<span>'+k[0]+'</span><b>'+k[1]+'</b>'+(k[2]?'<span class="'+(k[5]||"")+'">'+k[2]+'</span>':"")+(k[3]||"")+(k[4]?"</button>":"</div>")}).join("")+'</div>'}
 function bloc(t,d,h){return '<section class="bl0"><div class="ti">'+t+'<span>'+(d||"")+'</span></div>'+h+'</section>'}
 function barre(l,v,p,s,c){return '<div class="bh"'+(c?' style="--c:'+c+'"':"")+'><span>'+l+(s?' <small>'+s+'</small>':"")+'</span><b>'+v+'</b>'+jauge(p)+'</div>'}
-/* --- Quota Claude, comparé au rythme de la semaine (remise à zéro le lundi à minuit) --- */
+/* --- Quota Claude : noté à la main dans les Réglages, repart à zéro le lundi --- */
 function qOk(){return !!(S.q&&S.q.w===lun(auj()))}
-function qAtt(){return Math.round((((dW(auj())+6)%7)*1440+mtn())/10080*100)}
-function qTxt(){if(!qOk())return "Touche pour noter ton %";var p=S.q.p,e=qAtt();return p>=90?"Garde le reste pour l’essentiel":p>e+15?"Au-dessus du rythme":p<e-15?"Tu as de la marge":"Dans le rythme"}
 function sem7(){var h="",a=lun(auj()),f=0,t=0,L=[],i,mx=1;for(i=0;i<7;i++){var l=occ(S,dAdd(a,i),dAdd(a,i)),k=l.filter(function(o){return o.ok}).length;f+=k;t+=l.length;mx=Math.max(mx,l.length);L.push([l.length,k])}
  L.forEach(function(x,i){h+='<i class="'+(dAdd(a,i)===auj()?"cj":"")+'" style="height:'+Math.round(4+x[0]/mx*18)+'px"><u data-a="'+i+'" style="height:'+(x[0]?x[1]/x[0]*100:0)+'%"></u></i>'});return{f:f,t:t,h:'<div class="sem7 mv" aria-hidden="true">'+h+'</div>'}}
 function posts(){return S.ig&&S.ig.posts||[]}
@@ -48,15 +46,24 @@ function resume(){var a=auj(),l=occ(S,a,a),r=l.filter(function(o){return !o.ok})
  if(pause(S,a)){t="Bonnes vacances";p="Rien ne sonne jusqu’au "+court(S.vac.b);n=null}
  else if(!l.length){t="Journée libre";var q=prochains(null,1)[0];p=q?"Prochaine tâche : "+jour(q.d).toLowerCase()+", "+q.h:"Rien de prévu";n=null}
  else if(!r.length){t="Journée bouclée";p=k>1?k+" jours bouclés d’affilée":"Tout est fait, bien joué"}
- else{t=r.length===1?(f?"Plus qu’une tâche aujourd’hui":"Une tâche aujourd’hui"):(f?"Plus que ":"")+r.length+" tâches aujourd’hui";p=(retard(n)?"À rattraper : ":"Ensuite, "+n.h+" : ")+joli(n.t.t)}
- return '<section class="rsm">'+(l.length&&!r.length&&!pause(S,a)?'<img class="cible" src="assets/cible.webp" width="84" height="84" alt="">':arche(f,l.length))+'<div><h2>'+t+'</h2><p>'+p+'</p>'+(k>1&&r.length?'<p class="ser">'+k+' jours bouclés d’affilée</p>':"")+'</div>'+(n&&n.t.p?'<button class="bt p" onclick="copie(\''+n.k+'\')">Copier le prompt</button>':n?'<button class="bt p" onclick="ouvre(\''+n.k+'\')">Voir la tâche</button>':"")+'</section>'}
+ else return aFaire(n,f,l.length,k);
+ return '<section class="rsm">'+(l.length&&!r.length&&!pause(S,a)?'<img class="cible" src="assets/cible.webp" width="84" height="84" alt="">':arche(f,l.length))+'<div><h2>'+t+'</h2><p>'+p+'</p></div></section>'}
+/* Tant qu'il reste à faire : la prochaine tâche en grand, un segment par tâche du jour */
+function aFaire(n,f,t,k){var g="",i,R=retard(n),fait='<button class="bt'+(n.t.p?"":" p")+'" onclick="coche(\''+n.k+'\',this)">Marquer fait</button>';for(i=0;i<t;i++)g+='<i'+(i<f?' class="f"':"")+'></i>';
+ return '<section class="rsm afr"><div class="hd"><span'+(R?' class="late"':"")+'>'+(R?"À rattraper, ":f?"Prochaine tâche, ":"Pour commencer, ")+n.h+'</span><b class="n" aria-label="'+f+' sur '+t+'">'+f+' / '+t+'</b></div><div class="sg" aria-hidden="true">'+g+'</div><button class="gro" onclick="ouvre(\''+n.k+'\')"><h2>'+joli(n.t.t)+'</h2><span class="pj" style="--c:var(--'+n.t.a+')">'+logo(n.t.a,15)+APN[n.t.a]+(n.t.m?", "+esc(n.t.m):"")+'</span></button>'+(k>1?'<p class="ser">'+k+' jours bouclés d’affilée</p>':"")+'<div class="rb">'+(n.t.p?'<button class="bt p" onclick="copie(\''+n.k+'\')">Copier le prompt</button>'+fait:fait+'<button class="bt" onclick="ouvre(\''+n.k+'\')">Voir</button>')+'</div></section>'}
 /* --- Tâches --- */
+/* Sous la journée : demain sur une ligne à déplier, puis l'onglet Semaine. Avec un filtre, l'accueil garde ses 14 jours. */
+var dem=false;
+function suite(j){var l=occ(S,j,j),n=l.filter(function(o){return !o.ok}),t=pause(S,j)?"En pause":!l.length?"Rien de prévu":!n.length?"Tout est fait":pl(n.length,"tâche")+", dès "+n[0].h;
+ return '<div class="suite">'+(l.length?'<button class="jp" aria-expanded="'+dem+'" aria-controls="dem" onclick="deplie(this)">Demain<em class="n">'+t+'</em><span>'+l.slice(0,5).map(function(o){return '<i class="'+(o.ok?"ok":"")+'" style="--c:var(--'+o.t.a+')"></i>'}).join("")+'</span>'+sv('<path d="M6 9l6 6 6-6"/>',18)+'</button><div class="dpl" id="dem"'+(dem?"":" inert")+'><div>'+l.map(function(o){return ligne(o)}).join("")+'</div></div>':'<div class="jp">Demain<em>'+t+'</em></div>')+'<button class="jp" onclick="go(\'sem\')">Voir la semaine'+sv(IC.d,18)+'</button></div>'}
+function deplie(b){dem=!dem;b.setAttribute("aria-expanded",dem);b.nextElementSibling.toggleAttribute("inert",!dem)}
 function vTac(){if(!S.tasks.length)return vide("Aucune tâche pour l’instant","Importe ton calendrier depuis ton Mac, ou crée ta première tâche",'<div class="acts"><button class="bt p" onclick="fen(\'importer\')">Importer</button><button class="bt" onclick="fen(\'tache\')">Créer</button></div>');
  var a=auj(),F=function(o){return fil==="tout"||o.t.a===fil},s=sem7(),d=igj().map(function(x){return x[1]}),R=retards().filter(function(o){return o.d<a}).filter(F),h="",i,l,j;
- h+=resume()+kpi([["Cette semaine",s.f+" / "+s.t,"",s.h,"go('sem')"],["Quota Claude",qOk()?S.q.p+" %":"À noter",qTxt(),jauge(qOk()?S.q.p:0,qAtt()),"fen('quota')"],["Abonnés",S.ig?S.ig.fol:"…",S.ig?igTxt():"À importer","","go('insta')"],["Comptes touchés",d.length?d[d.length-1]:"…","",d.length?mini(d,"var(--insta)"):"","go('insta')"]],"duo");
+ h+=resume()+kpi([["Cette semaine",s.f+" / "+s.t,"",s.h,"go('sem')"],["Abonnés",S.ig?S.ig.fol:"…",S.ig?igTxt():"À importer","","go('insta')"],["Comptes touchés",d.length?d[d.length-1]:"…","",d.length?mini(d,"var(--insta)"):"","go('insta')"]],"duo");
  h+=filtres([["tout","Tout"]].concat(PB.map(function(p){return[p,APN[p]]})),fil,"filtre");
  if(R.length)h+=gr("En retard",R.length)+R.map(function(o){return ligne(o,1)}).join("");
- for(i=0;i<14;i++){j=dAdd(a,i);l=occ(S,j,j).filter(F);if(l.length||!i)h+=gr(jour(j),l.length?l.filter(function(o){return o.ok}).length+" / "+l.length:"",pause(S,j)?"En pause":"")+(l.length?l.map(function(o){return ligne(o)}).join(""):'<p class="rien">Rien de prévu</p>')}
+ for(i=0;i<(fil==="tout"?1:14);i++){j=dAdd(a,i);l=occ(S,j,j).filter(F);if(l.length||!i)h+=gr(jour(j),l.length?l.filter(function(o){return o.ok}).length+" / "+l.length:"",pause(S,j)?"En pause":"")+(l.length?l.map(function(o){return ligne(o)}).join(""):'<p class="rien">Rien de prévu</p>')}
+ if(fil==="tout")h+=suite(dAdd(a,1));
  if(!large())return h;
  var o=act&&trouve(act);if(!o){o=occ(S,a,dAdd(a,14)).filter(F).filter(function(x){return !x.ok})[0];act=o?o.k:null}
  return '<div class="tri"><div>'+h+'</div><aside class="ins"><div class="dt">'+(o?F_detail(act):'<p class="m">Choisis une tâche</p>')+'</div></aside></div>'}
@@ -68,7 +75,7 @@ function vSem(){var h='<div class="tete7"><div class="semh"><button class="ib" o
   b+='<button class="'+(d===auj()?"cj":"")+'" onclick="vaJour(\''+d+'\')" aria-label="'+jour(d)+", "+(l.length?pl(l.length,"tâche"):"libre")+'"><small>'+JR[dW(d)][0]+'</small><b>'+ +d.slice(8)+'</b><span>'+l.slice(0,4).map(function(o){return '<i class="'+(o.ok?"ok":"")+'" style="--c:var(--'+o.t.a+')"></i>'}).join("")+'</span></button>';
   h+='<div class="gr" id="j-'+d+'">'+jour(d)+'<i>'+(l.length?n+" / "+l.length:pause(S,d)?"":"Libre")+'</i>'+(pause(S,d)?'<span class="r">En pause</span>':"")+'<button class="pls" onclick="fen(\'tache\',null,\''+d+'\')" aria-label="Ajouter, '+jour(d).toLowerCase()+'">'+sv('<path d="M12 5v14M5 12h14"/>',18)+'</button></div>'+l.map(function(o){return ligne(o)}).join("")}
  return h.replace("<!--b-->",'<div class="b7">'+b+'</div>')}
-function vaJour(d){var e=document.getElementById("j-"+d),t=document.querySelector(".tete7");if(!e)return;scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-t.getBoundingClientRect().height-document.querySelector(".brand").offsetHeight),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});e.classList.remove("vise");void e.offsetWidth;e.classList.add("vise")}
+function vaJour(d){var e=document.getElementById("j-"+d),t=document.querySelector(".tete7");if(!e)return;scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-t.getBoundingClientRect().bottom+4),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});e.classList.remove("vise");void e.offsetWidth;e.classList.add("vise")}
 /* --- Chiffres --- */
 function sousP(){return mac()?"":filtres([["ens","Ensemble"],["curio","Curio"],["mb","MonBudget"],["insta","Instagram"]],vue,"go")}
 function bugs(a){return S.notes.filter(function(n){return (!a||n.a===a)&&n.k==="bug"&&!n.ok})}

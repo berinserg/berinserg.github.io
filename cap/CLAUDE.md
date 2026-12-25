@@ -20,6 +20,8 @@ Tableau de bord privé de Berinserg : https://berinserg.github.io/cap/ (dossier 
 
 Données : `tasks` {id,t,a,d,h,m,p,n,al,r,ex{jour:{ok,d,h,x,ts}},ts}, `notes`, `caps`, `ig`, `q`, `vac`, `dev`, `del` (suppressions). Chaque élément porte `ts` ; toute modification doit le mettre à jour.
 Version : `VERSION` dans donnees.js et `CV` dans sw.js, ensemble. Tout nouveau fichier js : index.html et sw.js.
+Accueil (1.3.0) : prochaine tâche en grand (`aFaire`), aujourd’hui en entier, demain repliable (`suite`) ; les 14 jours seulement avec un filtre. Quota Claude dans les Réglages, pas sur l’accueil.
+En-tête et bloc Semaine : `.brand::before` et `.tete7::before` reprennent le fond de l’app calé sur l’écran, pour que rien ne se lise derrière.
 Cloche (1.1.0) : `cloche()` = retards non masqués. Masquer pose `ex[jour].v` (jour + heure), la tâche reste au planning ; reportée puis oubliée, elle revient.
 Formulaire : une valeur rare (Haiku, alerte 30 min, tous les 2 jours) doit toujours survivre à un enregistrement, voir `optG`.
 Import préparé par Claude : `{"cap":1,"tasks":[],"notes":[],"caps":[],"ig":{}}`.
