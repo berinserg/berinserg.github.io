@@ -2,8 +2,9 @@
 
 Tableau de bord privé de Berinserg : https://berinserg.github.io/cap/ (dossier `cap/` du dépôt berinserg.github.io, non référencé). Aucune donnée personnelle dans ce dépôt public : tout vit dans le compte Berinserg.
 
-- `cap.css` : tout le style. Outil de travail (24 déc. 2026, « Poste de travail ») : dense, lignes fines, une couleur par projet, clair et nuit. Volontairement différent de Curio et MonBudget, sans commun.css. Mac à partir de 900 px, détail à droite à partir de 1120 px.
+- `cap.css` : tout le style. Outil de travail (24 déc. 2026, « Poste de travail ») : dense, lignes fines, une couleur par projet, clair et nuit. Sans commun.css. Mac à partir de 900 px, détail à droite à partir de 1120 px.
 - Ouverture de jour ou de nuit : petit script d'index.html (classe `sp-jour`), couleurs en variables sur `#splash` (cap.css).
+- `da.css` : nouvelle DA Berinserg (refonte 2027), chargée après cap.css. Fond = halos de l’ouverture (`assets/fond-*.webp`, versions `-mac` au-delà de 900 px). `assets/cible.webp` : affichée quand la journée est bouclée.
 - `js/moteur.js` : dates, répétitions, fusion iPhone/Mac, calcul des alertes. Sans écran : le même code est collé dans le script Google.
 - `js/importer.js` : lecture d'un export .ics du Calendrier Apple.
 - `js/donnees.js` : état `S` (localStorage `cap-v1`), enregistrement, utilitaires.
