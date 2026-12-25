@@ -91,5 +91,8 @@ input:not([type=range]):not([type=file]),select,textarea{border:0;border-radius:
  .col7{gap:8px;min-height:calc(100dvh - 150px)}.col{border:0;border-radius:20px;background:var(--mat);overflow:hidden}.col h3{background:none;border:0;height:42px;padding:0 12px}.col.cj{background:var(--mato)}
  .mini{border:0;border-radius:14px;background:var(--b)}.mini .cpk i{width:15px;height:15px}.mini.fini .cpk i{box-shadow:inset 0 0 0 8px var(--bsg)}.ro .cpk i{width:20px;height:20px}.ro.fini .cpk i{box-shadow:inset 0 0 0 10px var(--bsg)}
  .sheet>.card{border-radius:28px}.col1{max-width:720px}.bt{min-height:42px}input:not([type=range]):not([type=file]),select,textarea{min-height:42px}
+ /* Connexion : pas de menu à gauche, la carte prend le centre de l'écran (72 px d'en-tête, 72 px en bas) */
+ .hors body{padding-left:0}.hors .brand h1{visibility:hidden}.hors .brand::before{background-position:0 0,0 0}
+ .hors main{display:grid;align-content:center;min-height:calc(100dvh - 72px);padding:0 24px 72px}.hors .ent{width:100%;margin:0 auto}
 }
 @media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme=light]){--fond:url(assets/fond-nuit-mac.webp)}}

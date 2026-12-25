@@ -1,6 +1,8 @@
 /* Cap — Animation d’ouverture (logo B qui rejoint l’en-tête), identique à Curio et MonBudget */
 (function(){var e=document.getElementById("splash");if(!e)return;var done=false,R=document.documentElement;R.classList.add("sp-on");
-function end(){if(done)return;done=true;R.classList.remove("sp-on");if(e&&e.parentNode)e.parentNode.removeChild(e);e=null}
+/* Connexion : rien à saisir tant que l'ouverture joue, sinon Safari propose un mot de passe par-dessus le logo */
+var ap=R.classList.contains("hors")&&document.getElementById("app");if(ap)ap.inert=true;
+function end(){if(done)return;done=true;if(ap)ap.inert=false;R.classList.remove("sp-on");if(e&&e.parentNode)e.parentNode.removeChild(e);e=null}
 setTimeout(end,3200);
 /* B nacre : 36 vues du logo en relief (assets/b-nacre.webp la nuit, b-indigo.webp le jour) qui pivote jusqu'à être de face, puis se fond dans le logo plat.
    Image pas prête en 0,3 s : on garde le logo plat, l'ouverture n'attend jamais. */
