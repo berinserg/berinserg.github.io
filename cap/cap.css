@@ -172,6 +172,10 @@ kbd{display:inline-block;min-width:20px;padding:1px 5px;border:1px solid var(--l
 #splash .sp-hs{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent 12px,#000 200px);mask-image:linear-gradient(transparent 12px,#000 200px)}
 #splash .sp-top{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 12px);background-color:var(--k);color:var(--k)}
 #splash .sp-top i{position:absolute;left:0;right:0;top:100%;height:150px;background:linear-gradient(currentColor,color-mix(in srgb,currentColor 74%,transparent) 28%,color-mix(in srgb,currentColor 34%,transparent) 60%,color-mix(in srgb,currentColor 9%,transparent) 84%,transparent)}
-#splash .sp-logo{position:fixed;left:50%;top:50%;width:64px;height:93px;margin:-46px 0 0 -32px;color:var(--b);opacity:0;will-change:transform,opacity}
+#splash .sp-logo{position:fixed;left:50%;top:50%;width:80px;height:116px;margin:-58px 0 0 -40px;color:var(--b);opacity:0;will-change:transform,opacity}
 .sp-on .brand .bl:not(.bell) svg{opacity:0!important}
 #splash .sp-sh{transform-box:view-box;transform-origin:102px 110px}
+
+#splash .sp-logo>svg{display:block;width:100%;height:100%}
+#splash .sp-3d{position:absolute;inset:0;opacity:0;background:url(assets/b-nacre.webp) 0 0/100% 3600% no-repeat}
+.sp-jour #splash .sp-3d{background-image:url(assets/b-indigo.webp)}
