@@ -1,5 +1,5 @@
 /* Cap — Données : état, enregistrement, dates du jour */
-var CLE="cap-v1",S={v:1,tasks:[],notes:[],caps:[],del:{},dev:{}},BAD=null,SVF=false,VERSION="1.1.0";
+var CLE="cap-v1",S={v:1,tasks:[],notes:[],caps:[],del:{},dev:{}},BAD=null,SVF=false,VERSION="1.1.1";
 (function(){var t=null;try{t=localStorage.getItem(CLE)}catch(e){}if(!t)return;
  try{var o=JSON.parse(t);if(!o||!Array.isArray(o.tasks))throw 0;S=o}catch(e){BAD=t;try{localStorage.setItem(CLE+"-secours",t)}catch(x){}}})();
 function local(){if(BAD)return;try{localStorage.setItem(CLE,JSON.stringify(S));SVF=false}catch(e){if(!SVF){SVF=true;toast("Non enregistré")}}}
