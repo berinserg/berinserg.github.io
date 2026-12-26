@@ -2,208 +2,22 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Berinserg : MonBudget et Curio, des apps gratuites</title>
+<title>Berinserg</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="MonBudget pour voir clair dans ton mois, Curio pour découvrir un sujet par jour. Gratuit, sans pub, sans pistage.">
-<link rel="canonical" href="https://berinserg.github.io/">
-<meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://berinserg.fr/">
 <meta property="og:title" content="Berinserg">
 <meta property="og:description" content="Des petites apps qui te simplifient la vie. Gratuit, sans pub, sans pistage.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://berinserg.github.io/">
-<meta property="og:site_name" content="Berinserg">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:image" content="https://berinserg.github.io/apercu.png?v=2">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Berinserg, studio d'apps : MonBudget et Curio">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://berinserg.fr/">
+<meta property="og:image" content="https://berinserg.fr/apercu.png?v=2">
 <link rel="icon" href="profil.png">
-<link rel="apple-touch-icon" href="profil.png">
+<script>location.replace('https://berinserg.fr/'+location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://berinserg.fr/"></noscript>
 <style>
-:root{--bg:#f5f3ee;--card:#ffffff;--tx:#111114;--mut:#6b6b72;--line:rgba(60,60,67,.14);--glow1:rgba(123,108,246,.18);--glow2:rgba(31,181,163,.12)}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0b0d;--card:#1c1c22;--tx:#f5f5f7;--mut:#9a9aa1;--line:rgba(255,255,255,.14);--glow1:rgba(123,108,246,.26);--glow2:rgba(31,181,163,.14)}}
-*{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0 auto;max-width:520px;min-height:100vh;min-height:100dvh;padding:calc(40px + env(safe-area-inset-top,0px)) 20px calc(36px + env(safe-area-inset-bottom,0px));color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 45% at 20% 0%,var(--glow1),transparent 70%),radial-gradient(60% 40% at 100% 100%,var(--glow2),transparent 70%)}
-header{text-align:center;animation:up .7s cubic-bezier(.2,.8,.2,1) both}
-.logo{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:radial-gradient(90% 90% at 25% 0%,rgba(123,108,246,.55),rgba(123,108,246,0) 100%),linear-gradient(160deg,#2f2873 0%,#16133a 60%,#0d0c1c 100%);display:grid;place-items:center;box-shadow:0 12px 34px rgba(42,36,102,.35)}
-.logo svg{width:28px;height:41px;transform:translateX(2px)}
-h1{font-size:36px;font-weight:800;line-height:1.15;letter-spacing:-.035em;margin:0}
-.sig{font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--mut);margin:8px 0 16px}
-.tag{font-size:17px;line-height:1.5;color:var(--mut);margin:0 auto;max-width:340px;text-wrap:balance}
-.sect{font-size:15px;font-weight:600;color:var(--mut);margin:40px 4px 12px}
-.app{display:flex;align-items:center;gap:16px;padding:16px;margin-bottom:12px;border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(17,17,20,.04),0 4px 12px rgba(17,17,20,.05);color:inherit;text-decoration:none;transition:transform .2s}
-.app:active{transform:scale(.97)}
-.app img{width:64px;height:64px;border-radius:15px;flex:none;box-shadow:0 0 0 1px var(--line)}
-.app .t{flex:1;min-width:0}
-.app b{display:block;font-size:18px;letter-spacing:-.02em}
-.app span{display:block;font-size:14.5px;line-height:1.4;color:var(--mut);margin-top:2px}
-.app .go{flex:none;margin:0;padding:8px 16px;border-radius:99px;background:var(--tx);color:var(--bg);font-size:14px;font-weight:600}
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:-4px -20px -12px;padding:4px 20px 48px;scroll-padding:0 20px}
-.shots::-webkit-scrollbar{display:none}
-.shots[hidden]{display:none}
-.shot{flex:none;width:176px;margin:0;scroll-snap-align:start}
-.shot figcaption{min-height:2.7em;margin:0 2px 8px;font-size:13px;font-weight:600;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
-.shot .ph{padding:5px;border-radius:30px;background:#16133a;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 10px 26px rgba(22,19,58,.22)}
-.shot img{display:block;width:100%;aspect-ratio:390/844;height:auto;border-radius:25px;background:var(--card)}
-.tip{font-size:13.5px;line-height:1.5;color:var(--mut);text-align:center;margin:16px 12px 0}
-footer{margin-top:auto;padding-top:40px;text-align:center;font-size:12px;color:var(--mut)}
-footer a{color:inherit;display:inline-block;padding:14px 0;margin:-14px 0}
-.vals{padding:4px 20px;border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(17,17,20,.04),0 4px 12px rgba(17,17,20,.05)}
-.vals div{position:relative;display:flex;align-items:center;gap:12px;min-height:64px}
-.vals div+div::before{content:"";position:absolute;top:0;left:44px;right:0;height:1px;background:var(--line)}
-.vals i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--c)}
-.vals svg{display:block;width:19px;height:19px}
-.vals p{margin:0}
-.vals b{display:block;font-size:17px;font-weight:600;line-height:1.3}
-.vals span{display:block;font-size:13px;line-height:1.4;color:var(--mut)}
-.legal{display:flex;justify-content:center;gap:6px;margin-top:2px}
-.legal button{all:unset;padding:14px 4px;cursor:pointer;color:var(--mut);font-size:12px;text-decoration:underline;text-underline-offset:3px}
-dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:86dvh;border-radius:28px 28px 0 0;background:var(--card);color:var(--tx);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
-dialog.sheet::backdrop{background:rgba(22,18,52,.16);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
-@media (prefers-color-scheme:dark){dialog.sheet::backdrop{background:rgba(4,3,12,.42)}}
-dialog.sheet[open]{animation:sheet .3s cubic-bezier(.2,.8,.2,1)}
-dialog.sheet[open]::backdrop{animation:fade .3s ease-out}
-/* Fermeture : même chemin que l'arrivée, en plus rapide */
-dialog.sheet.bye{animation:sheetOut .2s cubic-bezier(.2,.8,.2,1) forwards}
-dialog.sheet.bye::backdrop{animation:fadeOut .2s ease-out forwards}
-.sheet .bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;background:var(--card)}
-.sheet h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.025em}
-.sheet .x{all:unset;position:relative;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(154,160,230,.20)}
-.sheet .in{padding:0 20px calc(26px + env(safe-area-inset-bottom,0px));overflow:auto}
-.sheet .x::before{content:"";position:absolute;inset:-4px}
-.sheet h3{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--mut);margin:20px 0 6px}
-.sheet p{font-size:14.5px;line-height:1.55;margin:0 0 8px}
-.sheet a{color:inherit}
-.sheet .maj{font-size:12px;color:var(--mut);margin-top:18px}
-@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-@keyframes sheetOut{to{transform:translateY(40px);opacity:0}}
-@keyframes fade{from{opacity:0}}
-@keyframes fadeOut{to{opacity:0}}
-@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-/* Apparition au défilement : .wait = pas encore vu, .in = arrive (une seule fois) */
-.app.wait,.shots.wait .shot,.vals.wait{opacity:0}
-.vals.in,.app.in{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
-.shots.in .shot{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.1s + var(--i,0)*.08s)}
-@keyframes rise{from{opacity:0;transform:translateY(32px) scale(.96)}to{opacity:1;transform:none}}
-@media (min-width:900px){body{max-width:760px}.shot{width:200px}}
-@media (prefers-reduced-motion:reduce){*,::backdrop{animation:none!important}}
-body::before{display:none}
-.logo{box-shadow:none}
-:is(button,a):focus-visible{outline:2.5px solid #7b6cf6!important;outline-offset:3px;border-radius:8px}
-.app:focus-visible{border-radius:28px}
+html{background:#f5f3ee;color:#111114}
+@media (prefers-color-scheme:dark){html{background:#0b0b0d;color:#f5f5f7}}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
+a{color:inherit}
 </style>
 </head>
-<body>
-<header>
- <div class="logo" aria-hidden="true"><svg viewBox="44 26 116 168"><path fill="#fff" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="#fff" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg></div>
- <h1>Berinserg</h1>
- <div class="sig">Studio d'apps</div>
- <p class="tag">Des petites apps qui te simplifient la vie. Gratuit, sans pub, sans pistage.</p>
-</header>
-<main>
- <div class="sect">Nos apps</div>
- <a class="app" id="app-mb" href="/monbudget/">
-  <img src="monbudget.png" alt="">
-  <div class="t"><b>MonBudget</b><span>Ton budget du mois, enfin clair et serein.</span></div>
-  <span class="go">Ouvrir</span>
- </a>
- <div class="shots" id="shots-mb" aria-label="Captures d’écran de MonBudget">
-  <figure class="shot"><figcaption>Ton reste du mois, d’un coup d’œil</figcaption><div class="ph"><img src="captures/monbudget-1.jpg?v=3" alt="MonBudget : Ton reste du mois, d’un coup d’œil" width="390" height="844" loading="lazy" decoding="async"></div></figure>
-  <figure class="shot"><figcaption>Tes charges, prélevées à leur date</figcaption><div class="ph"><img src="captures/monbudget-2.jpg?v=3" alt="MonBudget : Tes charges, prélevées à leur date" width="390" height="844" loading="lazy" decoding="async"></div></figure>
-  <figure class="shot"><figcaption>Tes projets, avec un plan clair</figcaption><div class="ph"><img src="captures/monbudget-3.jpg?v=3" alt="MonBudget : Tes projets, avec un plan clair" width="390" height="844" loading="lazy" decoding="async"></div></figure>
-  <figure class="shot"><figcaption>Ton bilan et tes prévisions</figcaption><div class="ph"><img src="captures/monbudget-4.jpg?v=3" alt="MonBudget : Ton bilan et tes prévisions" width="390" height="844" loading="lazy" decoding="async"></div></figure>
-  <figure class="shot"><figcaption>Tes paiements en plusieurs fois</figcaption><div class="ph"><img src="captures/monbudget-5.jpg?v=3" alt="MonBudget : Tes paiements en plusieurs fois" width="390" height="844" loading="lazy" decoding="async"></div></figure>
- </div>
- <a class="app" href="/curio/">
-  <img src="curio.png" alt="">
-  <div class="t"><b>Curio</b><span>Un sujet par jour, en 5, 10 ou 15 minutes.</span></div>
-  <span class="go">Ouvrir</span>
- </a>
- <div class="shots" id="shots-cu" aria-label="Captures d’écran de Curio">
-  <figure class="shot"><figcaption>Ta séance du jour, en quelques minutes</figcaption><div class="ph"><img src="captures/curio-1.jpg?v=3" alt="Curio : Ta séance du jour, en quelques minutes" width="390" height="844" loading="lazy" decoding="async"></div></figure>
-  <figure class="shot"><figcaption>Des vidéos animées, à ton rythme</figcaption><div class="ph"><img src="captures/curio-2.jpg?v=3" alt="Curio : Des vidéos animées, à ton rythme" width="390" height="844" loading="lazy" decoding="async"></div></figure>
-  <figure class="shot"><figcaption>Des exercices pour bien retenir</figcaption><div class="ph"><img src="captures/curio-3.jpg?v=3" alt="Curio : Des exercices pour bien retenir" width="390" height="844" loading="lazy" decoding="async"></div></figure>
-  <figure class="shot"><figcaption>Un mot nouveau chaque jour</figcaption><div class="ph"><img src="captures/curio-4.jpg?v=3" alt="Curio : Un mot nouveau chaque jour" width="390" height="844" loading="lazy" decoding="async"></div></figure>
-  <figure class="shot"><figcaption>Des cartes à collectionner</figcaption><div class="ph"><img src="captures/curio-5.jpg?v=3" alt="Curio : Des cartes à collectionner" width="390" height="844" loading="lazy" decoding="async"></div></figure>
- </div>
- <div class="sect">Nos engagements</div>
- <div class="vals">
-  <div style="--c:#6068DC"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></i><p><b>Gratuit</b><span>Sans abonnement</span></p></div>
-  <div style="--c:#C4791A"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></i><p><b>Sans pub</b><span>Ni cookies ni pistage</span></p></div>
-  <div style="--c:#2F83C4"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><p><b>Privé</b><span>Tes données ne sont jamais vendues</span></p></div>
- </div>
- <p class="tip">Sur iPhone : ouvre une app dans Safari, touche Partager, puis « Sur l'écran d'accueil » pour l'avoir comme une vraie app.</p>
-</main>
-<footer>© 2026 Berinserg · <a href="https://instagram.com/berinserg">@berinserg</a> · <a href="mailto:berinserg.app@gmail.com">Nous écrire</a>
- <div class="legal"><button type="button" data-open="ml">Mentions légales</button><button type="button" data-open="cf">Confidentialité</button></div>
-</footer>
-<dialog class="sheet" id="ml" aria-labelledby="ml-t">
- <div class="bar"><h2 id="ml-t">Mentions légales</h2><button class="x" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <div class="in">
-  <h3>Éditeur</h3>
-  <p>Berinserg est un projet personnel, édité à titre non professionnel par un particulier. Conformément à la loi pour la confiance dans l'économie numérique (LCEN, art. 1-1), son identité a été communiquée à l'hébergeur.</p>
-  <h3>Contact</h3>
-  <p>Par e-mail : <a href="mailto:berinserg.app@gmail.com">berinserg.app@gmail.com</a><br>Sur Instagram : <a href="https://instagram.com/berinserg">@berinserg</a></p>
-  <h3>Hébergeur</h3>
-  <p>GitHub, Inc. (service GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br><a href="https://support.github.com">support.github.com</a></p>
-  <h3>Propriété intellectuelle</h3>
-  <p>Le nom Berinserg, les noms et logos des apps (MonBudget, Curio), leurs contenus et leur design sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite.</p>
-  <h3>Responsabilité</h3>
-  <p>Les apps sont fournies gratuitement, telles quelles. MonBudget est un outil d'organisation personnelle et ne constitue pas un conseil financier.</p>
- </div>
-</dialog>
-<dialog class="sheet" id="cf" aria-labelledby="cf-t">
- <div class="bar"><h2 id="cf-t">Confidentialité</h2><button class="x" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <div class="in">
-  <h3>En bref</h3>
-  <p>Pas de publicité, pas de cookies, pas de statistiques de visite. Sans compte, tes données restent sur ton appareil. Seule exception : les logos des marques dans MonBudget, expliqués plus bas. Avec un compte Berinserg, facultatif, une copie est gardée en ligne.</p>
-  <h3>Responsable de tes données</h3>
-  <p>Loris Berkane, éditeur de Berinserg : <a href="mailto:berinserg.app@gmail.com">berinserg.app@gmail.com</a>.</p>
-  <h3>Sans compte</h3>
-  <p>Ce que tu saisis dans MonBudget et Curio (budget, prénom, progression…) est enregistré uniquement dans le navigateur de ton appareil. Berinserg ne le reçoit jamais.</p>
-  <p>Si tu effaces les données de ton navigateur ou changes d'appareil, elles disparaissent : utilise la sauvegarde dans les Réglages de chaque app.</p>
-  <h3>Avec un compte Berinserg</h3>
-  <p>Pour l'instant, le compte fonctionne dans MonBudget. Il sert à une seule chose : garder une copie de ton budget en ligne et te la rendre sur un autre téléphone.</p>
-  <p>Ce qui est enregistré : ton adresse e-mail, ton mot de passe sous forme chiffrée (illisible pour Berinserg), les dates de création et de connexion, et le contenu de MonBudget (revenus, dépenses, objectifs, prénom, réglages).</p>
-  <p>Où : chez Google (service Firebase). Ton budget est stocké à Paris. Ton e-mail et ta connexion sont gérés par Google, qui peut les traiter hors d'Europe, notamment aux États-Unis. Google traite aussi l'adresse IP pour la sécurité du service. Voir la <a href="https://firebase.google.com/support/privacy">page confidentialité de Firebase</a>.</p>
-  <p>Les e-mails du compte (confirmation, mot de passe oublié) partent de la boîte Gmail de Berinserg, qui en garde une copie avec ton adresse pendant 12 mois au plus.</p>
-      <p>Si tu actives les notifications de MonBudget : l'adresse technique de ton appareil et son type (iPhone, Mac…), l'heure de ton rappel, les jours du mois où tes revenus arrivent, ton fuseau horaire et le dernier jour où tu as noté tes dépenses. Jamais un montant. L'envoi passe par Google, puis par le service de notifications de ton appareil (Apple, par exemple). Tu peux les couper dans Réglages, Rappels.</p>
-  <p>Qui peut le lire : aucun autre utilisateur. L'éditeur de Berinserg peut techniquement y accéder pour faire fonctionner le service, mais ne le consulte pas, sauf si tu le demandes. Rien n'est vendu ni utilisé pour de la publicité.</p>
-  <p>Pourquoi c'est permis : le compte et sa copie en ligne servent à te fournir le service que tu demandes. Les notifications reposent sur ton accord, que tu peux retirer à tout moment. La sécurité du service relève de l'intérêt légitime.</p>
-  <p>Hors d'Europe : les transferts de Google sont encadrés par le cadre de protection des données UE-États-Unis (Data Privacy Framework) et des clauses contractuelles types.</p>
-  <p>Combien de temps : jusqu'à la suppression de ton compte, dans MonBudget, Réglages, Compte Berinserg.</p>
-  <h3>Logos des marques dans MonBudget</h3>
-  <p>Quand une charge porte le nom d'une marque connue (Netflix, EDF…), MonBudget demande son icône à Google. Google voit alors le nom de cette marque et l'adresse IP de ton appareil, et peut traiter ces données hors d'Europe. Il ne reçoit ni tes montants, ni les noms que l'app ne reconnaît pas. Voir les <a href="https://policies.google.com/privacy?hl=fr">règles de confidentialité de Google</a>.</p>
-  <p>Les icônes restent ensuite sur ton appareil. Pour ne plus rien demander à Google : MonBudget, Réglages, Cartes de l'Accueil, Logos des marques.</p>
-  <h3>Hébergement</h3>
-  <p>Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion (adresse IP, par exemple) pour la sécurité du service. Voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.</p>
-  <h3>Tes droits</h3>
-  <p>Tu peux consulter, corriger, récupérer ou supprimer tes données depuis l'app. Tu peux aussi demander d'en limiter l'usage ou t'y opposer. Tu crées un compte par choix, et tu peux le supprimer à tout moment. Pour toute question ou demande : <a href="mailto:berinserg.app@gmail.com">berinserg.app@gmail.com</a>. Tu peux aussi t'adresser à la <a href="https://www.cnil.fr">CNIL</a>.</p>
-  <p class="maj">Mis à jour le 25 décembre 2026.</p>
- </div>
-</dialog>
-<script>
-(function(){
- if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
- var io=new IntersectionObserver(function(es){es.forEach(function(e){
-  if(!e.isIntersecting&&!(e.boundingClientRect.height&&e.boundingClientRect.bottom<0)) return;
-  e.target.classList.remove('wait');e.target.classList.add('in');io.unobserve(e.target);
- })},{rootMargin:'0px 0px -8% 0px',threshold:.12});
- document.querySelectorAll('.app,.shots,.vals').forEach(function(el){
-  if(el.matches('.shots')) [].forEach.call(el.children,function(c,i){c.style.setProperty('--i',Math.min(i,4))});
-  el.classList.add('wait');io.observe(el);
- });
-})();
-</script>
-<script>
-document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var d=document.getElementById(b.dataset.open);d.showModal();d.querySelector('.in').scrollTop=0}});
-var h=location.hash.slice(1);if(h==='ml'||h==='cf')document.getElementById(h).showModal();
-document.querySelectorAll('dialog.sheet').forEach(function(d){function bye(){if(d.classList.contains('bye'))return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){d.close();return}d.classList.add('bye');setTimeout(function(){d.close();d.classList.remove('bye')},200)}
- d.querySelector('.x').onclick=bye;d.addEventListener('cancel',function(e){e.preventDefault();bye()});d.addEventListener('close',function(){if(location.hash)history.replaceState(null,'',location.pathname)});d.addEventListener('click',function(e){if(e.target===d)bye()})});
-</script>
-</body>
+<body><p>Berinserg est maintenant sur <a href="https://berinserg.fr/">berinserg.fr</a></p></body>
 </html>
