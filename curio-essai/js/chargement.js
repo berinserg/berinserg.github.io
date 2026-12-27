@@ -1,0 +1,5 @@
+/* Curio · Chargement du code de l'app, dans l'ordre, seulement si les leçons (contenu/) sont bien arrivées.
+   Pour ajouter un fichier : l'ajouter dans FICHIERS, avant "demarrage". */
+const FICHIERS=["scenes","musique","theme","points","celebrations","question-du-jour","telechargements","langue","cartes","resume","contenu","donnees","programme","serie","icones","interface","questionnaire","accueil","clavier","navigation","aujourdhui","aide","cartes-langue","parcours","progres","reglages","actions","voix","mots","retour","zoom","seance","video","expert","bilan","avatars","nouveautes","cloche","partage","partage-carte","dossiers","mots-cartes","cloud","compte","heures","rappel","demarrage","socle"];
+if(typeof OLD_LESSONS==="undefined"||typeof FULL_LESSONS==="undefined"){document.getElementById("root").innerHTML='<div style="padding:40px 24px;text-align:center;font:16px -apple-system,system-ui,sans-serif"><b>Les leçons n\'ont pas pu se charger.</b><br><br>Vérifie ta connexion, puis rouvre Curio. Ta progression est intacte.</div>';throw new Error("Curio : contenu absent")}
+FICHIERS.forEach(f=>document.write('<script src="js/'+f+'.js"><\/script>'));

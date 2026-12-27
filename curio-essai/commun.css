@@ -1,0 +1,67 @@
+/* Commun Berinserg : ce que Curio et MonBudget partagent à l'identique.
+   Chargé après style.css. Ce fichier doit être EXACTEMENT le même dans les deux dépôts :
+   on le modifie dans l'un, on le recopie dans l'autre, et on publie les deux ensemble. */
+
+/* Surfaces : mêmes blancs, mêmes gris de nuit, mêmes ombres et mêmes contours */
+:root{--co-plein:#fff;--co-carte:rgba(255,255,255,.78);--co-bord:rgba(190,195,240,.55);--co-ombre:0 1px 2px rgba(17,17,20,.04),0 4px 12px rgba(17,17,20,.05);--gsh:var(--co-ombre);--spec:0 0 0 0 transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--co-plein:#1c1c22;--co-carte:rgba(30,30,38,.88);--co-bord:rgba(255,255,255,.18);--co-ombre:0 12px 34px rgba(0,0,0,.4);--gsh:var(--co-ombre);--spec:0 0 0 0 transparent}}
+:root[data-theme="dark"]{--co-plein:#1c1c22;--co-carte:rgba(30,30,38,.88);--co-bord:rgba(255,255,255,.18);--co-ombre:0 12px 34px rgba(0,0,0,.4);--gsh:var(--co-ombre);--spec:0 0 0 0 transparent}
+body{letter-spacing:0}
+
+/* En-tête : pastilles du logo et de la cloche */
+.brand .bl,.brand .bell{background:var(--co-plein)}
+
+/* Barre d'onglets : pleine, rien ne se voit à travers */
+html body .tabs{background:var(--co-plein);border-color:var(--co-bord);box-shadow:var(--co-ombre)}
+
+/* Titres de section et retour des Réglages */
+.sect{margin:22px 6px 8px}
+.rgt{font-weight:600}
+
+/* Boutons : les grands ont des coins de 16 px, les petits sont des pilules */
+.pbtn,.fromb{border-radius:16px;min-height:50px;font-size:17px;font-weight:600}
+.fromb{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;min-height:48px}
+
+/* Fenêtres : même fond, même arrondi */
+html body .sheet:not(.cardview)>.card:not(.tour),html body .sheet>.card.nfc{background:var(--co-plein)!important;border-color:var(--co-bord);border-radius:28px}
+
+/* Cloche et Nouveautés : en bas, près du pouce */
+html body .sheet.sheet.sheet:has(>.nfc){align-items:flex-end;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px) + var(--kb,0px))}
+html body .sheet>.card.nfc{width:100%;max-width:560px;max-height:min(78dvh,640px,calc(100dvh - var(--kb,0px) - 40px - env(safe-area-inset-top,0px)));margin:0 auto;padding:18px;overflow-y:auto;overscroll-behavior:contain;text-align:left;box-sizing:border-box}
+.nfc .nfh{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.nfc .nfh h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.025em}
+.nfc .nfx{position:relative;flex:none;width:36px;height:36px;min-width:0;padding:0;border:0;border-radius:50%;background:var(--soft);color:var(--tx);display:grid;place-items:center}
+.nfc .nfx::before{content:"";position:absolute;inset:-4px}
+.nfc .nfi{position:relative;display:flex;gap:12px;align-items:flex-start;padding:14px;margin:0 0 10px;border-radius:18px;background:var(--soft);touch-action:pan-y;will-change:transform}
+.nfc .nfi.rd{opacity:.72}
+.nfc .nfg{flex:none;width:38px;height:38px;border:0;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--c,#7b6cf6)}
+.nfc .nfb{flex:1;min-width:0}
+.nfc .nfb b{display:block;margin:0 0 2px;padding:0;font-size:15px;font-weight:600;line-height:1.3}
+.nfc .nfb .mut{margin:0;font-size:15px;line-height:1.4}
+.nfc .nfa{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:6px 0 -6px}
+.nfc .nfa input{flex:1 1 90px;min-width:0;min-height:44px;font-size:16px}
+.nfc .nfp,.nfc .nfl{position:relative;border:0;border-radius:99px;min-height:36px;margin:4px 0;padding:0 14px;font:inherit;font-size:14px;font-weight:600;white-space:nowrap}
+.nfc .nfp::before,.nfc .nfl::before{content:"";position:absolute;inset:-4px 0}
+.nfc .nfp{background:var(--tx);color:var(--bg)}
+.nfc .nfl{background:transparent;color:var(--mut);padding:0 10px}
+.nfc>.fromb,.nfc>.pbtn{width:100%;margin:14px 0 0}
+.nfc .nfi+.fromb{margin-top:0}
+.nfc .nwv,.nfc .nwv.old{opacity:1;text-align:left;padding:14px 0;border-top:1px solid var(--line)}
+.nfc .nfh+.nwv{border-top:0;padding-top:0}
+.nfc .nwh{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center}
+.nfc .nwh b{font-size:17px;font-weight:600;line-height:1.3}
+.nfc .nwh .mut{grid-column:2;margin:0;font-size:13px}
+.nfc .nwb{background:#6a5be0;color:#fff;font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border-radius:99px}
+.nfc .nwv ul{margin:8px 0 0;padding-left:18px}
+.nfc .nwv li{font-size:15px;line-height:1.45;margin:4px 0}
+
+/* Réglages : flèches et sections repliables identiques */
+.srow>.ic,.ach>.ic{flex:none;color:var(--mut)}
+.lex>summary{min-height:30px;font-size:17px;font-weight:600}
+.lex>summary .ic{color:var(--mut)}
+.sd>summary::after{width:7px;height:7px}
+
+/* Ouverture : B nacre en relief, posé exactement sur le logo plat */
+#splash .sp-logo>svg{display:block;width:100%;height:100%}
+#splash .sp-3d{position:absolute;inset:0;opacity:0;background:url(assets/b-nacre.webp) 0 0/100% 3600% no-repeat}
+.sp-jour #splash .sp-3d{background-image:url(assets/b-indigo.webp)}

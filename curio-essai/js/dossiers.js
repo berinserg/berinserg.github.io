@@ -1,0 +1,13 @@
+/* Curio · Dossiers thématiques et badges */
+const DOSS=()=>typeof DOSSIERS!=="undefined"?DOSSIERS:[];
+const dossierOf=n=>DOSS().find(d=>d.semaines.includes(n));
+function dossierIds(d){const W=typeof SEMAINES!=="undefined"?SEMAINES:[];return W.filter(w=>d.semaines.includes(w.n)).flatMap(w=>w.lecons).filter(id=>L[id])}
+function dossierState(d){const ids=dossierIds(d),dn=ids.filter(id=>S.results[id]&&S.results[id].ok).length;return {ids,dn,total:ids.length,done:ids.length>0&&dn===ids.length,badge:(S.badges||{})[d.id]}}
+function checkBadges(show){let n=0;S.badges=S.badges||{};DOSS().forEach(d=>{const st=dossierState(d);if(st.done&&!S.badges[d.id]){S.badges[d.id]=today();n++;if(show)setTimeout(()=>{confetti();toast("Badge gagné : "+d.titre)},900)}});if(n)save();return n}
+const badgeSVG=(s,on)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="bdg'+(on?1:0)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(on?"#9aa0e6":"#c9c9cf")+'"/><stop offset="1" stop-color="'+(on?"#3c3489":"#8e8e96")+'"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#bdg'+(on?1:0)+')"/><circle cx="24" cy="24" r="17.5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/><g transform="translate(10.5 9.5) scale(.27)" fill="#fff"><path d="M14 80A36 36 0 0 1 86 80H78A28 28 0 0 0 22 80Z" opacity=".65"/><path d="M28 80A22 22 0 0 1 72 80H64A14 14 0 0 0 36 80Z" opacity=".85"/><path d="M42 80A8 8 0 0 1 58 80Z"/></g></svg>';
+function dossierCover(d){const st=dossierState(d),pc=st.total?Math.round(st.dn/st.total*100):0;
+ return '<div class="dcv"><span class="dtg">DOSSIER'+(d.date?' · '+esc(d.date).toUpperCase():'')+'</span><div class="dtt">'+esc(d.titre)+'</div>'+(d.sous?'<div class="dss">'+esc(d.sous)+'</div>':'')+
+ (st.total?'<div class="bar"><i style="width:'+pc+'%"></i></div><div class="dmt">'+st.dn+' / '+st.total+' leçons · semaine'+(d.semaines.length>1?'s ':' ')+d.semaines.join(" et ")+'</div>':'<div class="dmt" style="margin-top:10px">Bientôt dans ton parcours</div>')+
+ '<div class="dbd">'+badgeSVG(26,!!st.badge)+'<span>'+(st.badge?'Badge gagné le '+esc(dayLong(st.badge)):'Termine le dossier pour gagner son badge')+'</span></div></div>'}
+function badgesHTML(){const D=DOSS();if(!D.length)return"";const got=D.filter(d=>(S.badges||{})[d.id]).length;
+ return '<div class="sect">Mes badges · '+got+' / '+D.length+'</div><div class="card bdgs">'+D.map(d=>{const st=dossierState(d);return '<div class="bdi'+(st.badge?'':' off')+'">'+badgeSVG(56,!!st.badge)+'<b>'+esc(d.titre)+'</b><small>'+(st.badge?'Gagné':st.total?st.dn+' / '+st.total:'Bientôt')+'</small></div>'}).join("")+'</div>'}
